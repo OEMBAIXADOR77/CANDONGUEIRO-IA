@@ -1,2 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CANDONGUEIRO AI</title><style>body{font-family:Arial;background:#111;color:white;padding:20px;text-align:center}h1{color:#FFD700}select{width:90%;padding:15px;margin:10px;border-radius:10px;border:none;font-size:16px}button{background:#FFD700;color:black;padding:15px 30px;border:none;border-radius:10px;font-size:18px;font-weight:bold}.card{background:#222;padding:20px;border-radius:15px;margin-top:20px;text-align:left}.preco{font-size:32px;color:#00FF88;font-weight:bold}</style></head><body><h1>🚐 CANDONGUEIRO AI</h1><p>Quanto custa o táxi em Luanda?</p><select id="origem"><option>Golf 2</option><option>Viana</option><option>Cacuaco</option><option>Cazenga</option><option>Mutamba</option><option>São Paulo</option><option>Kilamba</option></select><br><select id="destino"><option>Mutamba</option><option>Viana</option><option>São Paulo</option><option>Golf 2</option><option>Cacuaco</option><option>Cazenga</option><option>Kilamba</option></select><br><button onclick="calcular()">QUANTO É? 💰</button><div id="resultado"></div><script>const rotas={"Golf 2-Mutamba":{preco:500,taxi:"Golf 2 - Mutamba direto",tempo:"45 min",dica:"Sai antes das 17h."},"Viana-Mutamba":{preco:500,taxi:"Viana - Mutamba",tempo:"50 min",dica:"Apanha na ponte da Viana."},"Cacuaco-São Paulo":{preco:500,taxi:"Cacuaco - São Paulo",tempo:"40 min",dica:"De manhã é mais rápido."},"Cazenga-Mutamba":{preco:400,taxi:"Cazenga - Mutamba",tempo:"30 min",dica:"Não pagues 600 Kz."}};function calcular(){let o=document.getElementById("origem").value;let d=document.getElementById("destino").value;let r=rotas[o+"-"+d];if(!r){document.getElementById("resultado").innerHTML=`<div class="card"><h3>${o} → ${d}</h3><p>Preço médio: <b>500 Kz</b></p></div>`;return;}document.getElementById("resultado").innerHTML=`<div class="card"><h3>${o} → ${d}</h3><div class="preco">${r.preco} Kz</div><p><b>🚐 Táxi:</b> ${r.taxi}</p><p><b>⏱️ Tempo:</b> ${r.tempo}</p><p><b>💡 Dica:</b> ${r.dica}</p></div>`;}</script></body></html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CANDONGUEIRO AI</title>
+<style>body{font-family:Arial;background:#111;color:white;padding:20px;text-align:center}h1{color:#FFD700}select{width:90%;padding:15px;margin:10px;border-radius:10px}button{background:#FFD700;padding:15px 30px;border:none;border-radius:10px;font-weight:bold}.card{background:#222;padding:20px;border-radius:15px;margin-top:20px}.preco{font-size:32px;color:#00FF88;font-weight:bold}</style>
+</head>
+<body>
+<h1>🚐 CANDONGUEIRO AI</h1>
+<p>Quanto custa o taxi em Luanda?</p>
+<select id="origem"><option>Golf 2</option><option>Viana</option><option>Cacuaco</option><option>Cazenga</option><option>Mutamba</option></select><br>
+<select id="destino"><option>Mutamba</option><option>Viana</option><option>Golf 2</option><option>Cacuaco</option></select><br>
+<button onclick="calcular()">QUANTO E?</button>
+<div id="resultado"></div>
+<script>
+function calcular(){
+let o=document.getElementById("origem").value;
+let d=document.getElementById("destino").value;
+document.getElementById("resultado").innerHTML="<div class='card'><h3>"+o+" -> "+d+"</h3><div class='preco'>500 Kz</div><p>Preco justo, nao deixa te burlar!</p></div>";
+}
+</script>
+</body>
+</html>
