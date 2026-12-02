@@ -3,52 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CANDONGUEIRO AI</title>
+<title>CANDONGUEIRO AI - IA REAL</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#0B0B0B;color:white;max-width:430px;margin:0 auto;padding-bottom:120px}
-.top{background:#FFD700;color:black;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+.top{background:#FFD700;color:black;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
 .top h1{font-size:20px}
+.top span{background:#00C853;color:white;padding:3px 10px;border-radius:20px;font-size:12px}
 .chat{padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.5}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.6;white-space:pre-wrap}
 .ai{background:#222;align-self:flex-start}
 .me{background:#FFD700;color:black;align-self:flex-end;font-weight:bold}
-.sugestoes{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px}
-.sugestoes button{white-space:nowrap;background:#222;border:1px solid #444;color:white;padding:10px 14px;border-radius:20px}
-.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#161616;padding:10px;display:flex;gap:8px;border-top:1px solid #333}
-.barra input{flex:1;background:#222;border:none;padding:14px;border-radius:25px;color:white;outline:none;font-size:15px}
+.typing{background:#222;align-self:flex-start;color:#aaa;font-style:italic}
+.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#161616;padding:10px;display:flex;gap:8px}
+.barra input{flex:1;background:#222;border:none;padding:14px;border-radius:25px;color:white;outline:none}
 .barra button{background:#FFD700;border:none;width:50px;height:50px;border-radius:50%;font-size:22px}
 </style>
 </head>
 <body>
-<div class="top"><h1>🚐 CANDONGUEIRO AI</h1><p>O teu cobrador inteligente - ONLINE</p></div>
+<div class="top"><h1>🚐 CANDONGUEIRO AI</h1><p>IA REAL - Não é frase decorada</p><span>● ONLINE - IA A TRABALHAR</span></div>
 <div class="chat" id="chat">
-<div class="msg ai">Olá! 👋 Eu sou o <b>CANDONGUEIRO AI</b>.<br><br>Me diz: <b>Onde estás e para onde vais?</b><br>Ex: Estou no Golf 2, quero ir Mutamba<br><br>Todas as rotas são <b>300.00 Kz</b>!</div>
+<div class="msg ai">Olá! 👋 Eu sou o CANDONGUEIRO AI, uma IA real.
+
+Pergunta-me QUALQUER coisa sobre táxi em Luanda, ou até sobre outra coisa. Eu penso e respondo na hora.
+
+Ex: "Quero ir para Mutamba, qual táxi devo pegar e o que devo fazer se o cobrador me burlar?"</div>
 </div>
-<div class="sugestoes">
-<button onclick="falar('Golf 2 para Mutamba')">Golf 2 → Mutamba</button>
-<button onclick="falar('Tem transito?')">Tem trânsito?</button>
-<button onclick="falar('Quanto custa Viana?')">Preço Viana</button>
-<button onclick="falar('Onde apanho taxi?')">Onde apanho?</button>
-</div>
-<div class="barra"><input id="texto" placeholder="Escreve aqui... Ex: Estou no Viana"><button onclick="enviar()">➤</button></div>
+<div class="barra"><input id="texto" placeholder="Pergunta qualquer coisa..."><button onclick="enviar()">➤</button></div>
 <script>
-function add(t,c){var d=document.createElement("div");d.className="msg "+c;d.innerHTML=t;document.getElementById("chat").appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
-function falar(t){document.getElementById("texto").value=t;enviar()}
-function enviar(){
+var historico=[];
+function add(t,c){var d=document.createElement("div");d.className="msg "+c;d.innerText=t;document.getElementById("chat").appendChild(d);window.scrollTo(0,document.body.scrollHeight);return d}
+async function enviar(){
 var i=document.getElementById("texto");var t=i.value.trim();if(!t)return;
 add(t,"me");i.value="";
-var baixo=t.toLowerCase();var r="";
-if(baixo.indexOf("golf")>-1){r="<b>Golf 2 → Mutamba</b><br>📍 Apanha na paragem do Golf 2, perto do mercado.<br>💰 <b>300.00 Kz</b> fixo<br>⏱ 25 min, transito leve agora."}
-else if(baixo.indexOf("viana")>-1){r="<b>Viana → Mutamba</b><br>📍 Apanha na Vila de Viana.<br>💰 <b>300.00 Kz</b><br>⏱ 35 min. Transito pesado na ponte."}
-else if(baixo.indexOf("cacuaco")>-1){r="<b>Cacuaco → Mutamba</b><br>📍 Apanha na paragem principal.<br>💰 <b>300.00 Kz</b><br>⏱ 40 min."}
-else if(baixo.indexOf("cazenga")>-1){r="<b>Cazenga → Mutamba</b><br>📍 Apanha no Tala Hady.<br>💰 <b>300.00 Kz</b><br>⏱ 20 min, rota rapida!"}
-else if(baixo.indexOf("transito")>-1||baixo.indexOf("trânsito")>-1){r="Transito agora em Luanda:<br>🟡 Mutamba - medio<br>🔴 Viana - pesado<br>🟢 Golf 2 - leve<br><br>Melhor sair AGORA!"}
-else if(baixo.indexOf("preco")>-1||baixo.indexOf("quanto")>-1||baixo.indexOf("custa")>-1){r="Simples! 💰<br><b>TODAS AS ROTAS = 300.00 Kz</b><br>Sem burla!"}
-else if(baixo.indexOf("onde")>-1||baixo.indexOf("apanho")>-1){r="Paragens principais:<br>• Mutamba - em frente ao banco<br>• Golf 2 - perto do mercado<br>• Viana - Vila de Viana<br>• Cazenga - Tala Hady"}
-else if(baixo.indexOf("ola")>-1||baixo.indexOf("oi")>-1){r="Olá meu! 👋 Onde estás agora? Me diz o bairro que eu te digo o preço. Tudo a 300 Kz!"}
-else{r="Entendi! Se estás em <b>"+t+"</b>, o preço é <b>300.00 Kz</b> para qualquer lugar.<br>Apanha o taxi Azul e Branco. Queres saber o transito? Escreve 'tem transito?'"}
-setTimeout(function(){add(r,"ai")},500);
+var digitando=add("A IA está a pensar...","typing");
+historico.push(t);
+var sistema="Tu és o CANDONGUEIRO AI, um especialista em táxis candongueiros em Luanda, Angola. Falas como um jovem de Luanda, calmo, prestável, com giria leve. REGRAS: 1) TODAS as rotas de táxi em Luanda custam 300.00 Kz fixo, sem burla. 2) Táxis são Azul e Branco. 3) Paragens: Golf 2 perto do mercado, Mutamba em frente ao banco, Viana na Vila, Cazenga no Tala Hady, Cacuaco na paragem principal, Zango 3. 4) Responde sempre em português de Angola, curto, máximo 5 linhas. 5) Se perguntarem algo fora de táxi, responde na mesma como IA inteligente, mas tenta ligar ao tema de Luanda. 6) Nunca digas que és frases decoradas.";
+var prompt=sistema+"\n\nConversa anterior: "+historico.slice(-4).join(" | ")+"\n\nUtilizador: "+t+"\nResponde:";
+try{
+var res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
+var texto=await res.text();
+digitando.remove();
+add(texto,"ai");
+}catch(e){
+digitando.remove();
+add("Meu, a internet falhou agora. Tenta de novo em 5 segundos. A IA está a tentar ligar...","ai");
+}
 }
 document.getElementById("texto").addEventListener("keypress",function(e){if(e.key==="Enter"){enviar()}});
 </script>
