@@ -4,20 +4,48 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CANDONGUEIRO AI</title>
-<style>body{font-family:Arial;background:#111;color:white;padding:20px;text-align:center}h1{color:#FFD700}select{width:90%;padding:15px;margin:10px;border-radius:10px}button{background:#FFD700;padding:15px 30px;border:none;border-radius:10px;font-weight:bold}.card{background:#222;padding:20px;border-radius:15px;margin-top:20px}.preco{font-size:32px;color:#00FF88;font-weight:bold}</style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0F0F0F;color:white;max-width:430px;margin:0 auto;min-height:100vh;padding-bottom:80px}
+.top{background:#FFD700;color:black;padding:20px 18px 14px;border-radius:0 0 25px 25px}
+.top h1{font-size:22px}
+.top p{font-size:13px;opacity:0.8}
+.card{background:#1E1E1E;margin:16px;padding:18px;border-radius:20px}
+label{font-size:12px;color:#FFD700;font-weight:bold}
+select{width:100%;padding:14px;margin:8px 0 14px;background:#2A2A2A;color:white;border:1px solid #333;border-radius:12px;font-size:16px}
+button{width:100%;background:#FFD700;color:black;padding:16px;border:none;border-radius:14px;font-size:17px;font-weight:bold}
+.result{background:#FFD700;color:black;padding:18px;border-radius:18px;text-align:center;margin-top:16px}
+.result .preco{font-size:38px;font-weight:bold}
+.list{margin:0 16px}
+.item{background:#1E1E1E;padding:14px;border-radius:14px;display:flex;justify-content:space-between;margin-bottom:10px}
+.item b{color:#00FF88}
+.menu{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#1A1A1A;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #333}
+.menu span{font-size:12px;text-align:center}
+</style>
 </head>
 <body>
-<h1>🚐 CANDONGUEIRO AI</h1>
-<p>Quanto custa o taxi em Luanda?</p>
-<select id="origem"><option>Golf 2</option><option>Viana</option><option>Cacuaco</option><option>Cazenga</option><option>Mutamba</option></select><br>
-<select id="destino"><option>Mutamba</option><option>Viana</option><option>Golf 2</option><option>Cacuaco</option></select><br>
-<button onclick="calcular()">QUANTO E?</button>
+<div class="top"><h1>🚐 CANDONGUEIRO AI</h1><p>Ola, para onde vais hoje?</p></div>
+<div class="card">
+<label>ONDE ESTAS?</label>
+<select id="origem"><option>Golf 2</option><option>Viana</option><option>Cacuaco</option><option>Cazenga</option><option>Mutamba</option><option>Zango</option><option>Benfica</option><option>Talatona</option></select>
+<label>PARA ONDE VAIS?</label>
+<select id="destino"><option>Mutamba</option><option>Golf 2</option><option>Viana</option><option>Cacuaco</option><option>Cazenga</option><option>Zango</option><option>Benfica</option><option>Talatona</option></select>
+<button onclick="calcular()">VER PRECO ➜</button>
 <div id="resultado"></div>
+</div>
+<div class="list">
+<div class="item"><span>🚐 Golf 2 → Mutamba</span><b>300.00 Kz</b></div>
+<div class="item"><span>🚐 Viana → Mutamba</span><b>300.00 Kz</b></div>
+<div class="item"><span>🚐 Cacuaco → Mutamba</span><b>300.00 Kz</b></div>
+<div class="item"><span>🚐 Cazenga → Mutamba</span><b>300.00 Kz</b></div>
+<div class="item"><span>🚐 Zango → Mutamba</span><b>300.00 Kz</b></div>
+</div>
+<div class="menu"><span>🏠<br>Inicio</span><span>🚐<br>Rotas</span><span>💰<br>Precos</span><span>👤<br>Perfil</span></div>
 <script>
 function calcular(){
 let o=document.getElementById("origem").value;
 let d=document.getElementById("destino").value;
-document.getElementById("resultado").innerHTML="<div class='card'><h3>"+o+" -> "+d+"</h3><div class='preco'>500 Kz</div><p>Preco justo, nao deixa te burlar!</p></div>";
+document.getElementById("resultado").innerHTML="<div class='result'><p>"+o+" → "+d+"</p><div class='preco'>300.00 Kz</div><p>Preco fixo • Sem burla • Paga no taxi</p></div>";
 }
 </script>
 </body>
