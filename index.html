@@ -6,87 +6,119 @@
 <title>CANDONGUEIRO AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#0A1628;color:#0A1A3F;max-width:430px;margin:0 auto;padding-bottom:110px;min-height:100vh}
-.top{background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:20px 16px 18px;position:sticky;top:0;z-index:10;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+body{background:#F2F7FF;max-width:430px;margin:0 auto;padding-bottom:110px}
+.top{background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:20px 16px 18px;position:sticky;top:0;z-index:10}
 .perfil{display:flex;align-items:center;gap:13px}
 .avatar{width:52px;height:52px;background:white;color:#003A8C;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
-.perfil h1{font-size:19px;letter-spacing:.8px;display:flex;align-items:center;gap:6px}
-.verificado{width:20px;height:20px;background:#00BFFF;color:white;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.perfil h1{font-size:19px}
 .perfil p{font-size:12px;opacity:.85;margin-top:3px}
 .perfil small{font-size:10px;opacity:.6;letter-spacing:1px;text-transform:uppercase}
-.menu{margin-left:auto;font-size:22px;opacity:.8}
-.chat{padding:16px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.92),rgba(242,247,255,.92)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center;background-attachment:fixed;min-height:70vh}
-.msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.ai{background:white;color:#0A1A3F;align-self:flex-start;border:1px solid #D6E8FF;border-bottom-left-radius:6px}
+.chat{padding:16px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center;min-height:70vh}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.ai{background:white;align-self:flex-start;border:1px solid #D6E8FF;border-bottom-left-radius:6px}
 .me{background:#0047AB;color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
-.typing{background:white;color:#0047AB}
-.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;padding:10px;display:flex;gap:8px;border-top:1px solid #E6EEFF}
-.barra input{flex:1;background:#F2F7FF;border:1px solid #D6E8FF;padding:14px;border-radius:25px;color:#001A4D;outline:none;font-size:15px}
-.barra button{background:#0047AB;border:none;width:52px;height:52px;border-radius:50%;font-size:20px;color:white}
+.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;padding:10px;display:flex;gap:8px}
+.barra input{flex:1;background:#F2F7FF;border:1px solid #D6E8FF;padding:14px;border-radius:25px;outline:none;font-size:15px}
+.barra button{background:#0047AB;border:none;width:52px;height:52px;border-radius:50%;font-size:20px;color:white;cursor:pointer}
 .sug{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#F2F7FF}
 .sug button{white-space:nowrap;background:white;border:1px solid #D6E8FF;color:#0047AB;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:600}
 </style>
 </head>
 <body>
-<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI <span class="verificado">✓</span></h1><p>Assistente Inteligente — Luanda</p><small>Tecnologia • Inovação • Mobilidade</small></div><div class="menu">⋮</div></div></div>
+<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente Inteligente — Luanda</p><small>Tecnologia • Inovação • Mobilidade</small></div></div></div>
 <div class="sug">
-<button onclick="falar('Quero ir para Mutamba')">Mutamba</button>
-<button onclick="falar('Quero ir para Kilamba')">Kilamba</button>
-<button onclick="falar('Quero ir para Viana')">Viana</button>
-<button onclick="falar('Quero ir para Cazenga')">Cazenga</button>
-<button onclick="falar('Quero ir para Cacuaco')">Cacuaco</button>
-<button onclick="falar('Quero ir para Talatona')">Talatona</button>
-<button onclick="falar('Todas as rotas')">Todas as rotas</button>
+<button type="button" data-msg="Quero ir para Mutamba">Mutamba</button>
+<button type="button" data-msg="Quero ir para Kilamba">Kilamba</button>
+<button type="button" data-msg="Quero ir para Viana">Viana</button>
+<button type="button" data-msg="Todas as rotas">Todas as rotas</button>
+<button type="button" data-msg="Quanto está o dólar hoje?">Dólar hoje</button>
 </div>
 <div class="chat" id="chat"><div class="msg ai">Olá, seja bem-vindo ao Candongueiro AI.
 
-Eu conheço TODAS as rotas de Luanda. Pergunte: "Quero ir para Mutamba", "Como vou para Kilamba?" ou qualquer lugar.</div></div>
-<div class="barra"><input id="texto" placeholder="Para onde vais? Ex: Quero ir para Viana..."><button onclick="enviar()">➤</button></div>
+Eu conheço TODAS as rotas de Luanda. Escreve: Quero ir para Mutamba</div></div>
+<div class="barra"><input id="texto" placeholder="Escreve aqui..." autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
 <script>
-var historico=[];
-function add(t,c){var d=document.createElement("div");d.className="msg "+c;d.innerText=t;document.getElementById("chat").appendChild(d);window.scrollTo(0,document.body.scrollHeight);return d}
-function falar(t){document.getElementById("texto").value=t;enviar()}
-// ===== TODAS AS ROTAS DE LUANDA =====
+// BOTAO E TECLA ENTER LIGADOS POR ID - NAO FALHA
+document.getElementById("btnEnviar").addEventListener("click", enviar);
+document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
+document.querySelectorAll("[data-msg]").forEach(function(b){ b.addEventListener("click", function(){ document.getElementById("texto").value=b.getAttribute("data-msg"); enviar(); }); });
+
+function add(t,c){ var d=document.createElement("div"); d.className="msg "+c; d.innerText=t; document.getElementById("chat").appendChild(d); window.scrollTo(0,document.body.scrollHeight); return d; }
+
 var ROTAS={
-"mutamba":{nome:"Mutamba",preco:"300 Kz",onde:"Golf 2 - Mercado / São Paulo",taxi:"Azul e Branco - Mutamba",dica:"Desce no Banco, centro da cidade."},
-"golf 2":{nome:"Golf 2",preco:"300 Kz",onde:"Mutamba / São Paulo / Viana",taxi:"Azul e Branco - Golf 2",dica:"Paragem principal: Mercado do Golf 2."},
-"golf2":{nome:"Golf 2",preco:"300 Kz",onde:"Mutamba / São Paulo",taxi:"Azul e Branco - Golf 2",dica:"Paragem: Mercado do Golf 2."},
-"viana":{nome:"Viana - Vila",preco:"400 Kz",onde:"Mutamba / Golf 2 / São Paulo",taxi:"Azul e Branco - Viana",dica:"Desce na Vila de Viana, perto do mercado."},
-"viana vila":{nome:"Viana - Vila",preco:"400 Kz",onde:"Mutamba / Golf 2",taxi:"Azul e Branco - Viana",dica:"Vila de Viana."},
-"cazenga":{nome:"Cazenga",preco:"300 Kz",onde:"São Paulo / Mutamba",taxi:"Azul e Branco - Cazenga",dica:"Desce no Tala Hady, centro do Cazenga."},
-"tala hady":{nome:"Cazenga - Tala Hady",preco:"300 Kz",onde:"São Paulo",taxi:"Azul e Branco - Cazenga",dica:"Tala Hady é o centro."},
-"cacuaco":{nome:"Cacuaco",preco:"500 Kz",onde:"São Paulo / Cacuaco Vila",taxi:"Azul e Branco - Cacuaco",dica:"Desce na principal de Cacuaco."},
-"zango":{nome:"Zango",preco:"500 Kz",onde:"Viana - Vila / Mutamba",taxi:"Azul e Branco - Zango",dica:"Zango 1, 2, 3 e 4. Diz ao cobrador qual."},
-"zango 3":{nome:"Zango 3",preco:"500 Kz",onde:"Viana - Vila",taxi:"Azul e Branco - Zango 3",dica:"Depois da Vila de Viana."},
-"kilamba":{nome:"Kilamba",preco:"500 Kz",onde:"Mutamba / Benfica / Golf 2",taxi:"Azul e Branco - Kilamba",dica:"Desce na entrada central, blocos A-Z."},
-"talatona":{nome:"Talatona",preco:"400 Kz",onde:"Mutamba / Benfica",taxi:"Azul e Branco - Talatona",dica:"Zona dos bancos e shoppings."},
-"benfica":{nome:"Benfica",preco:"300 Kz",onde:"Mutamba / Golf 2",taxi:"Azul e Branco - Benfica",dica:"Paragem do Benfica, estrada principal."},
-"camama":{nome:"Camama",preco:"400 Kz",onde:"Golf 2 / Mutamba",taxi:"Azul e Branco - Camama",dica:"Perto da Universidade Agostinho Neto."},
-"samba":{nome:"Samba",preco:"300 Kz",onde:"Mutamba / São Paulo",taxi:"Azul e Branco - Samba",dica:"Praia da Samba."},
-"maianga":{nome:"Maianga",preco:"300 Kz",onde:"Mutamba / São Paulo",taxi:"Azul e Branco - Maianga",dica:"Centro, perto do Largo."},
-"ingombota":{nome:"Ingombota",preco:"300 Kz",onde:"Mutamba",taxi:"Azul e Branco - Ingombota",dica:"Baixa de Luanda."},
-"rangel":{nome:"Rangel",preco:"300 Kz",onde:"São Paulo",taxi:"Azul e Branco - Rangel",dica:"Bairro Rangel, centro."},
-"sambizanga":{nome:"Sambizanga",preco:"300 Kz",onde:"São Paulo / Mutamba",taxi:"Azul e Branco - Sambizanga",dica:"Sambizanga, zona histórica."},
-"sao paulo":{nome:"São Paulo",preco:"300 Kz",onde:"Mutamba / Cazenga / Cacuaco",taxi:"Azul e Branco - São Paulo",dica:"Terminal do São Paulo, apanha tudo."},
-"são paulo":{nome:"São Paulo",preco:"300 Kz",onde:"Mutamba / Cazenga / Cacuaco",taxi:"Azul e Branco - São Paulo",dica:"Terminal do São Paulo."},
-"aeroporto":{nome:"Aeroporto",preco:"400 Kz",onde:"Mutamba / Golf 2",taxi:"Azul e Branco - Aeroporto",dica:"Aeroporto 4 de Fevereiro."},
-"ilha":{nome:"Ilha de Luanda",preco:"300 Kz",onde:"Mutamba",taxi:"Azul e Branco - Ilha",dica:"Ilha, restaurantes e praia."},
-"marginal":{nome:"Marginal",preco:"300 Kz",onde:"Mutamba",taxi:"Azul e Branco - Marginal",dica:"Avenida Marginal."},
-"palanca":{nome:"Palanca",preco:"300 Kz",onde:"Golf 2 / São Paulo",taxi:"Azul e Branco - Palanca",dica:"Bairro Palanca."},
-"vila alice":{nome:"Vila Alice",preco:"300 Kz",onde:"São Paulo / Mutamba",taxi:"Azul e Branco - Vila Alice",dica:"Vila Alice."},
-"prenda":{nome:"Prenda",preco:"300 Kz",onde:"Mutamba / Maianga",taxi:"Azul e Branco - Prenda",dica:"Bairro Prenda."},
-"alvalade":{nome:"Alvalade",preco:"300 Kz",onde:"Mutamba",taxi:"Azul e Branco - Alvalade",dica:"Alvalade, zona central."},
-"kinaxixi":{nome:"Kinaxixi",preco:"300 Kz",onde:"Mutamba",taxi:"Azul e Branco - Kinaxixi",dica:"Praça Kinaxixi."},
-"futungo":{nome:"Futungo",preco:"400 Kz",onde:"Benfica / Mutamba",taxi:"Azul e Branco - Futungo",dica:"Futungo de Belas."},
-"patriota":{nome:"Patriota",preco:"400 Kz",onde:"Benfica / Talatona",taxi:"Azul e Branco - Patriota",dica:"Bairro Patriota."},
-"calemba":{nome:"Calemba 2",preco:"300 Kz",onde:"Golf 2",taxi:"Azul e Branco - Calemba",dica:"Calemba 2."},
-"cabassango":{nome:"Cabassango",preco:"300 Kz",onde:"Cazenga",taxi:"Azul e Branco - Cabassango",dica:"Cabassango."},
-"hoji ya henda":{nome:"Hoji Ya Henda",preco:"300 Kz",onde:"Cazenga / São Paulo",taxi:"Azul e Branco - Hoji Ya Henda",dica:"Hoji Ya Henda."},
-"cassequel":{nome:"Cassequel",preco:"300 Kz",onde:"Maianga / Mutamba",taxi:"Azul e Branco - Cassequel",dica:"Cassequel."},
-"caop":{nome:"Caop - Viana",preco:"400 Kz",onde:"Viana - Vila",taxi:"Azul e Branco - Caop",dica:"Caop A e B."},
-"calumbo":{nome:"Calumbo",preco:"600 Kz",onde:"Viana - Vila",taxi:"Azul e Branco - Calumbo",dica:"Calumbo, depois de Viana."},
-"catete":{nome:"Catete",preco:"800 Kz",onde:"Viana - Vila",taxi:"Azul e Branco - Catete",dica:"Catete, viagem longa."},
-"sequele":{nome:"Sequele",preco:"500 Kz",onde:"Cacuaco / Viana",taxi:"Azul e Branco - Sequele",dica:"Centralidade do Sequele."},
-"panguila":{nome:"Panguila",preco:"600 Kz",onde:"Cacuaco",taxi:"Azul e Branco - Panguila",dica:"Panguila, depois de Cacuaco."},
-"funda":{nome:"Funda",preco:"600 Kz",onde:"Cacuaco",taxi:"Azul e Branco - Funda",dica:"Funda."},
-"barra do kwanza":{nome:"Barra do Kwanza",preco:"800 Kz",onde:"Benfica",taxi:"Azul e Branco - Barra",d
+"mutamba":"Mutamba | Preço: 300 Kz | Apanha em: Golf 2 Mercado / São Paulo | Táxi: Azul e Branco - Mutamba",
+"golf 2":"Golf 2 | Preço: 300 Kz | Apanha em: Mutamba / São Paulo | Táxi: Azul e Branco - Golf 2 | Paragem: Mercado do Golf 2",
+"viana":"Viana - Vila | Preço: 400 Kz | Apanha em: Mutamba / Golf 2 | Táxi: Azul e Branco - Viana",
+"cazenga":"Cazenga | Preço: 300 Kz | Apanha em: São Paulo | Táxi: Azul e Branco - Cazenga | Desce no Tala Hady",
+"cacuaco":"Cacuaco | Preço: 500 Kz | Apanha em: São Paulo | Táxi: Azul e Branco - Cacuaco",
+"zango":"Zango | Preço: 500 Kz | Apanha em: Viana - Vila | Táxi: Azul e Branco - Zango | Diz qual: Zango 1, 2, 3 ou 4",
+"kilamba":"Kilamba | Preço: 500 Kz | Apanha em: Mutamba / Benfica | Táxi: Azul e Branco - Kilamba | Desce na entrada central",
+"talatona":"Talatona | Preço: 400 Kz | Apanha em: Mutamba / Benfica | Táxi: Azul e Branco - Talatona",
+"benfica":"Benfica | Preço: 300 Kz | Apanha em: Mutamba / Golf 2 | Táxi: Azul e Branco - Benfica",
+"camama":"Camama | Preço: 400 Kz | Apanha em: Golf 2 | Táxi: Azul e Branco - Camama",
+"samba":"Samba | Preço: 300 Kz | Apanha em: Mutamba | Táxi: Azul e Branco - Samba",
+"maianga":"Maianga | Preço: 300 Kz | Apanha em: Mutamba | Táxi: Azul e Branco - Maianga",
+"rangel":"Rangel | Preço: 300 Kz | Apanha em: São Paulo | Táxi: Azul e Branco - Rangel",
+"sambizanga":"Sambizanga | Preço: 300 Kz | Apanha em: São Paulo | Táxi: Azul e Branco - Sambizanga",
+"sao paulo":"São Paulo | Preço: 300 Kz | Terminal principal, apanha tudo",
+"aeroporto":"Aeroporto | Preço: 400 Kz | Apanha em: Mutamba | Táxi: Azul e Branco - Aeroporto",
+"ilha":"Ilha de Luanda | Preço: 300 Kz | Apanha em: Mutamba | Táxi: Azul e Branco - Ilha",
+"palanca":"Palanca | Preço: 300 Kz | Apanha em: Golf 2 | Táxi: Azul e Branco - Palanca",
+"prenda":"Prenda | Preço: 300 Kz | Apanha em: Mutamba | Táxi: Azul e Branco - Prenda",
+"calemba":"Calemba 2 | Preço: 300 Kz | Apanha em: Golf 2 | Táxi: Azul e Branco - Calemba",
+"caop":"Caop - Viana | Preço: 400 Kz | Apanha em: Viana - Vila | Táxi: Azul e Branco - Caop",
+"calumbo":"Calumbo | Preço: 600 Kz | Apanha em: Viana - Vila | Táxi: Azul e Branco - Calumbo",
+"catete":"Catete | Preço: 800 Kz | Apanha em: Viana - Vila | Táxi: Azul e Branco - Catete",
+"sequele":"Sequele | Preço: 500 Kz | Apanha em: Cacuaco | Táxi: Azul e Branco - Sequele",
+"patriota":"Patriota | Preço: 400 Kz | Apanha em: Benfica | Táxi: Azul e Branco - Patriota",
+"futungo":"Futungo | Preço: 400 Kz | Apanha em: Benfica | Táxi: Azul e Branco - Futungo"
+};
+
+async function enviar(){
+try{
+var input=document.getElementById("texto");
+var t=input.value.trim();
+if(!t) return;
+add(t,"me");
+input.value="";
+input.focus();
+var baixo=t.toLowerCase();
+var digitando=add("A pensar...","typing");
+function responder(txt){ digitando.remove(); add(txt,"ai"); }
+
+if(baixo.indexOf("embaixador")>-1 || baixo.indexOf("quem te criou")>-1 || baixo.indexOf("quem criou")>-1){ responder("Fui criado pelo O Embaixador, @oembaixador77."); return; }
+if(baixo==="oi" || baixo==="ola" || baixo.indexOf("ola")>-1 || baixo.indexOf("olá")>-1){ responder("Olá, tudo bem? Para onde vais? Escreve: Quero ir para Mutamba"); return; }
+if(baixo.indexOf("todas as rotas")>-1){ responder("TODAS AS ROTAS:\nCentro: Mutamba, São Paulo, Maianga, Ingombota, Marginal, Ilha, Rangel, Sambizanga, Prenda\nSul: Golf 2, Benfica, Talatona, Kilamba, Patriota, Futungo, Camama, Samba, Calemba, Palanca\nNorte: Cazenga, Cacuaco, Sequele, Panguila\nEste: Viana, Zango, Caop, Calumbo, Catete, Aeroporto\n\nEscreve: Quero ir para [bairro]"); return; }
+for(var chave in ROTAS){ if(baixo.indexOf(chave)>-1){ responder(ROTAS[chave]); return; } }
+if(baixo.indexOf("tempo")>-1 || baixo.indexOf("clima")>-1){
+try{
+var r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-8.81&longitude=13.23&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=Africa%2FLuanda");
+var d=await r.json(); var c=d.current;
+responder("Luanda agora: "+c.temperature_2m+"°C | Humidade: "+c.relative_humidity_2m+"% | Vento: "+c.wind_speed_10m+" km/h");
+return;
+}catch(e){}
+}
+if(baixo.indexOf("dolar")>-1 || baixo.indexOf("dólar")>-1 || baixo.indexOf("euro")>-1){
+try{
+var r2=await fetch("https://open.er-api.com/v6/latest/USD"); var d2=await r2.json();
+responder("Câmbio de hoje: 1 Dólar = "+Math.round(d2.rates.AOA)+" Kz | 1 Euro = "+Math.round(d2.rates.AOA/d2.rates.EUR)+" Kz");
+return;
+}catch(e){}
+}
+// IA - tenta 3 vezes
+var modelos=["openai-fast","openai","llama"];
+for(var k=0;k<modelos.length;k++){
+try{
+var rr=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:modelos[k],messages:[{role:"system",content:"És o CANDONGUEIRO AI de Luanda. Responde qualquer pergunta, direto, educado, português de Angola, max 5 frases. Táxi: 300 a 800 Kz, Azul e Branco."},{role:"user",content:t}],max_tokens:400})});
+var dd=await rr.json();
+if(dd.choices && dd.choices[0]){ responder(dd.choices[0].message.content); return; }
+}catch(e){}
+}
+responder("Consegui receber a tua mensagem, mas a IA está lenta agora. Tenta de novo em 5 segundos.");
+}catch(err){
+alert("Erro: "+err.message);
+}
+}
+</script>
+</body>
+</html>
