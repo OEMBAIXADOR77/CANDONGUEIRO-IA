@@ -26,56 +26,37 @@ body{background:#F2F7FF;max-width:430px;margin:0 auto;display:flex;flex-directio
 .barra{background:white;padding:10px;display:flex;gap:8px;flex-shrink:0;border-top:1px solid #E5E5E5}
 .barra input{flex:1;min-width:0;background:#F2F7FF;border:1px solid #D6E8FF;padding:13px;border-radius:25px;outline:none;font-size:15px}
 .barra button{background:#C00000;border:none;width:50px;height:50px;border-radius:50%;font-size:20px;color:white;flex-shrink:0}
-.digitando{color:#888;font-style:italic}
+.chave{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.chave>div{background:white;border-radius:20px;padding:22px;width:100%;max-width:360px;text-align:center}
+.chave h3{font-size:18px;margin-bottom:8px}
+.chave p{font-size:13px;color:#555;margin-bottom:12px;line-height:1.5}
+.chave input{width:100%;padding:12px;border:1px solid #DDD;border-radius:12px;margin-bottom:10px;font-size:14px}
+.chave button{width:100%;padding:13px;background:#C00000;color:white;border:none;border-radius:12px;font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
 <div class="top"><span class="neve" style="left:10%">❄️</span><span class="neve" style="left:45%;animation-delay:1s">❄️</span><span class="neve" style="left:75%;animation-delay:2s">❄️</span><div class="perfil"><div class="avatar">🎄</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente — Luanda</p><span class="natal">🎄 FELIZ NATAL 🎄</span></div></div><div class="assinatura">O Embaixador</div></div>
 <div class="chat" id="chat"></div>
 <div class="barra"><input id="texto" placeholder="🎄 Pergunta qualquer coisa..." autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
+<div class="chave" id="telaChave"><div><h3>🔑 Ativar Inteligência</h3><p>Cola aqui a tua chave do Gemini (só fica guardada no TEU telemóvel, nunca vai para o GitHub):</p><input id="inputChave" placeholder="AIza..."><button onclick="salvarChave()">Ativar IA de Verdade 🧠</button></div></div>
 <script>
-// 👇 COLA A TUA CHAVE NOVA AQUI 👇
-var GEMINI_KEY = "AQ.Ab8RN6JYot1n-qqDyLvogJGg4y0Yrwq1rvfuCIdWq3PXuvfqNQ";
-var HISTORICO = [];
+var HISTORICO=[];
+function getChave(){ return localStorage.getItem("GEMINI_KEY")||""; }
+function salvarChave(){ var v=document.getElementById("inputChave").value.trim(); if(v.length<10){ alert("Cola a chave completa"); return; } localStorage.setItem("GEMINI_KEY",v); document.getElementById("telaChave").style.display="none"; add("🧠 Inteligência ativada! Agora posso responder a tudo, pergunta-me qualquer coisa.","ai"); }
 function add(t,c){ var d=document.createElement("div"); d.className="msg "+c; d.innerText=t; var chat=document.getElementById("chat"); chat.appendChild(d); chat.scrollTop=chat.scrollHeight; return d; }
 function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
-var ROTAS={
-"mutamba":"🎄 Para ires para Mutamba:\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco",
-"golf 2":"🎄 Para ires para Golf 2:\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco",
-"viana":"🎄 Para ires para Viana:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
-"cazenga":"🎄 Para ires para Cazenga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
-"cacuaco":"🎄 Para ires para Cacuaco:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
-"zango":"🎄 Para ires para Zango:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"kilamba":"🎄 Para ires para Kilamba:\nPreço: 300 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
-"talatona":"🎄 Para ires para Talatona:\nPreço: 300 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
-"benfica":"🎄 Para ires para Benfica:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
-"camama":"🎄 Para ires para Camama:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
-"samba":"🎄 Para ires para Samba:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
-"maianga":"🎄 Para ires para Maianga:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
-"rangel":"🎄 Para ires para Rangel:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
-"sambizanga":"🎄 Para ires para Sambizanga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
-"sao paulo":"🎄 Para ires para São Paulo:\nPreço: 300 Kz\nTerminal principal, apanha tudo",
-"aeroporto":"🎄 Para ires para o Aeroporto:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
-"ilha":"🎄 Para ires para a Ilha:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
-"palanca":"🎄 Para ires para Palanca:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
-"prenda":"🎄 Para ires para Prenda:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
-"calemba":"🎄 Para ires para Calemba:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
-"caop":"🎄 Para ires para Caop:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"calumbo":"🎄 Para ires para Calumbo:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"catete":"🎄 Para ires para Catete:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"sequele":"🎄 Para ires para Sequele:\nPreço: 300 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco",
-"patriota":"🎄 Para ires para Patriota:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco",
-"futungo":"🎄 Para ires para Futungo:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco"
-};
+var ROTAS={"mutamba":"🎄 Para ires para Mutamba:\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco","golf 2":"🎄 Para ires para Golf 2:\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco","viana":"🎄 Para ires para Viana:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco","cazenga":"🎄 Para ires para Cazenga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco","cacuaco":"🎄 Para ires para Cacuaco:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco","zango":"🎄 Para ires para Zango:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco","kilamba":"🎄 Para ires para Kilamba:\nPreço: 300 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco","talatona":"🎄 Para ires para Talatona:\nPreço: 300 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco","benfica":"🎄 Para ires para Benfica:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco","camama":"🎄 Para ires para Camama:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco","samba":"🎄 Para ires para Samba:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco","maianga":"🎄 Para ires para Maianga:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco","rangel":"🎄 Para ires para Rangel:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco","sambizanga":"🎄 Para ires para Sambizanga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco","sao paulo":"🎄 Para ires para São Paulo:\nPreço: 300 Kz\nTerminal principal, apanha tudo","aeroporto":"🎄 Para ires para o Aeroporto:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco","ilha":"🎄 Para ires para a Ilha:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco","palanca":"🎄 Para ires para Palanca:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco","prenda":"🎄 Para ires para Prenda:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco","calemba":"🎄 Para ires para Calemba:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco","caop":"🎄 Para ires para Caop:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco","calumbo":"🎄 Para ires para Calumbo:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco","catete":"🎄 Para ires para Catete:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco","sequele":"🎄 Para ires para Sequele:\nPreço: 300 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco","patriota":"🎄 Para ires para Patriota:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco","futungo":"🎄 Para ires para Futungo:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco"};
 async function perguntarIA(pergunta, bolha){
-if(!GEMINI_KEY || GEMINI_KEY==="COLA_A_TUA_CHAVE_AQUI"){ bolha.innerText="Ainda não puseste a chave do Gemini. Cola a chave no código onde diz COLA_A_TUA_CHAVE_AQUI."; return; }
+var KEY=getChave();
+if(!KEY){ document.getElementById("telaChave").style.display="flex"; bolha.innerText="Preciso da chave para ser inteligência de verdade. Cola a chave na tela que abriu."; return; }
 HISTORICO.push({role:"user",parts:[{text:pergunta}]});
 if(HISTORICO.length>10) HISTORICO=HISTORICO.slice(-10);
 try{
-var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+GEMINI_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:"És o CANDONGUEIRO AI, assistente de Luanda, criado pelo O Embaixador @oembaixador77. Falas português de Angola, direto, curto, máximo 4 frases, com humor leve. Táxi em Luanda custa sempre 300 Kz, Azul e Branco. É Natal, podes usar 🎄. Nunca começes com Olá se o user não cumprimentou. Lembra-te da conversa."}]},contents:HISTORICO})});
+var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:"És o CANDONGUEIRO AI, assistente de Luanda, criado pelo O Embaixador @oembaixador77. Falas português de Angola, direto, curto, máximo 4 frases, com humor leve. Táxi em Luanda custa sempre 300 Kz, Azul e Branco. É Natal, podes usar 🎄. Nunca começes com Olá se o user não cumprimentou. Lembra-te da conversa."}]},contents:HISTORICO})});
 var d=await r.json();
 var txt=d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] ? d.candidates[0].content.parts[0].text : "";
 if(txt){ bolha.innerText=txt; HISTORICO.push({role:"model",parts:[{text:txt}]}); }
+else if(d.error){ bolha.innerText="Chave inválida. Apaga e cria uma nova no AI Studio."; localStorage.removeItem("GEMINI_KEY"); document.getElementById("telaChave").style.display="flex"; }
 else{ bolha.innerText="Não consegui responder agora, tenta de novo."; }
 }catch(e){ bolha.innerText="Estou sem internet agora, tenta de novo."; }
 }
@@ -90,11 +71,12 @@ var conta=t.replace(/,/g,".").replace(/x/g,"*").replace(/[^0-9+\-*/(). ]/g,"");
 if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ add(t+" = "+res,"ai"); return; } }catch(e){} }
 for(var chave in ROTAS){ if(baixo.indexOf(chave)>-1){ add(ROTAS[chave],"ai"); return; } }
 if(baixo.indexOf("obrigado")>-1){ add("De nada! 🎄 Feliz Natal! Precisas de mais alguma coisa?","ai"); return; }
-var bolha=add("A pensar...","ai"); bolha.classList.add("digitando");
+var bolha=add("A pensar...","ai");
 perguntarIA(t, bolha);
 }
 document.getElementById("btnEnviar").addEventListener("click", enviar);
 document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
+if(!getChave()){ setTimeout(function(){ document.getElementById("telaChave").style.display="flex"; },800); }
 </script>
 </body>
 </html>
