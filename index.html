@@ -6,59 +6,90 @@
 <title>CANDONGUEIRO AI</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#EAF6FF;color:#0A1A3F;max-width:430px;margin:0 auto;padding-bottom:110px}
-.top{background:linear-gradient(135deg,#001A4D,#0056D6,#00BFFF);color:white;padding:18px 16px;border-radius:0 0 28px 28px;box-shadow:0 8px 25px rgba(0,86,214,.35);position:sticky;top:0;z-index:10}
+body{background:#F2F7FF;color:#0A1A3F;max-width:430px;margin:0 auto;padding-bottom:110px}
+.top{background:linear-gradient(135deg,#001A4D,#0047AB,#007BFF);color:white;padding:18px 16px;border-radius:0 0 24px 24px;position:sticky;top:0;z-index:10}
 .perfil{display:flex;align-items:center;gap:12px}
-.avatar{width:56px;height:56px;background:linear-gradient(135deg,#00D4FF,#FFFFFF);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid white;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.perfil h1{font-size:21px;letter-spacing:.5px}
-.perfil p{font-size:12px;opacity:.9;margin-top:2px}
-.online{font-size:11px;background:#00E676;color:#002A00;padding:4px 10px;border-radius:20px;font-weight:bold;margin-left:auto}
+.avatar{width:52px;height:52px;background:white;color:#0047AB;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;letter-spacing:1px}
+.perfil h1{font-size:19px;letter-spacing:1px}
+.perfil p{font-size:12px;opacity:.85;margin-top:3px;letter-spacing:.3px}
+.online{font-size:11px;background:#00E676;color:#002A00;padding:5px 10px;border-radius:20px;font-weight:700;margin-left:auto}
 .chat{padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:13px 15px;border-radius:20px;font-size:15px;line-height:1.55;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,26,77,.08)}
-.ai{background:white;color:#0A1A3F;align-self:flex-start;border-bottom-left-radius:6px;border:1px solid #D6EDFF}
-.me{background:linear-gradient(135deg,#0056D6,#00BFFF);color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
-.typing{background:white;color:#0056D6}
-.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;padding:10px;display:flex;gap:8px;box-shadow:0 -4px 20px rgba(0,26,77,.12);border-radius:20px 20px 0 0}
-.barra input{flex:1;background:#EAF6FF;border:1px solid #BFE6FF;padding:14px;border-radius:25px;color:#001A4D;outline:none;font-size:15px}
-.barra input::placeholder{color:#6A9ACF}
-.barra button{background:linear-gradient(135deg,#0056D6,#00BFFF);border:none;width:52px;height:52px;border-radius:50%;font-size:22px;color:white}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.ai{background:white;color:#0A1A3F;align-self:flex-start;border:1px solid #D6E8FF;border-bottom-left-radius:6px}
+.me{background:#0047AB;color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
+.typing{background:white;color:#0047AB}
+.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;padding:10px;display:flex;gap:8px;border-top:1px solid #E6EEFF}
+.barra input{flex:1;background:#F2F7FF;border:1px solid #D6E8FF;padding:14px;border-radius:25px;color:#001A4D;outline:none;font-size:15px}
+.barra button{background:#0047AB;border:none;width:52px;height:52px;border-radius:50%;font-size:20px;color:white}
+.sug{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0}
+.sug button{white-space:nowrap;background:white;border:1px solid #D6E8FF;color:#0047AB;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:600}
 </style>
 </head>
 <body>
 <div class="top">
 <div class="perfil">
-<div class="avatar">🚐</div>
-<div><h1>CANDONGUEIRO AI</h1><p>Rápido • Direito • Inteligente</p></div>
-<span class="online">● ONLINE</span>
+<div class="avatar">CA</div>
+<div><h1>CANDONGUEIRO AI</h1><p>Assistente Inteligente — Luanda</p></div>
+<span class="online">ONLINE</span>
 </div>
+</div>
+<div class="sug">
+<button onclick="falar('Como está o tempo hoje em Luanda?')">Tempo em Luanda</button>
+<button onclick="falar('Quanto está o dólar hoje?')">Dólar hoje</button>
+<button onclick="falar('Quero ir para Mutamba')">Ir para Mutamba</button>
+<button onclick="falar('Qual táxi devo pegar?')">Qual táxi pegar</button>
 </div>
 <div class="chat" id="chat">
-<div class="msg ai">Fala meu! 👋
+<div class="msg ai">Olá, seja bem-vindo ao Candongueiro AI.
 
-Sou o CANDONGUEIRO AI.
-
-Diz já: para onde vais? 🚐</div>
+Pergunte sobre táxi, tempo, câmbio, notícias ou qualquer assunto. Como posso ajudar?</div>
 </div>
-<div class="barra"><input id="texto" placeholder="Escreve aqui, tropa..."><button onclick="enviar()">➤</button></div>
+<div class="barra"><input id="texto" placeholder="Escreva a sua pergunta..."><button onclick="enviar()">➤</button></div>
 <script>
 var historico=[];
 function add(t,c){var d=document.createElement("div");d.className="msg "+c;d.innerText=t;document.getElementById("chat").appendChild(d);window.scrollTo(0,document.body.scrollHeight);return d}
+function falar(t){document.getElementById("texto").value=t;enviar()}
+async function chamarIA(ms,modelo){
+var r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:modelo,messages:ms,max_tokens:300,temperature:0.6})});
+var d=await r.json();return d.choices[0].message.content;
+}
+async function buscarInternet(baixo, original){
+if(baixo.indexOf("tempo")>-1||baixo.indexOf("clima")>-1||baixo.indexOf("chuva")>-1||baixo.indexOf("vai chover")>-1){
+try{
+var r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=-8.81&longitude=13.23&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&timezone=Africa%2FLuanda");
+var d=await r.json();var c=d.current;
+var desc=c.weather_code==0?"Céu limpo":c.weather_code<=3?"Nublado":c.weather_code<=65?"A chover":"Tempo instável";
+return "Luanda agora — Tempo real:\n"+desc+"\nTemperatura: "+c.temperature_2m+"°C\nHumidade: "+c.relative_humidity_2m+"%\nChuva: "+c.precipitation+"mm\nVento: "+c.wind_speed_10m+" km/h";
+}catch(e){return null}
+}
+if(baixo.indexOf("dolar")>-1||baixo.indexOf("dólar")>-1||baixo.indexOf("euro")>-1||baixo.indexOf("cambio")>-1||baixo.indexOf("câmbio")>-1){
+try{
+var r=await fetch("https://open.er-api.com/v6/latest/USD");var d=await r.json();
+return "Câmbio de hoje:\n1 Dólar = "+Math.round(d.rates.AOA)+" Kz\n1 Euro = "+Math.round(d.rates.AOA/d.rates.EUR)+" Kz";
+}catch(e){return null}
+}
+if(baixo.indexOf("quem é")>-1||baixo.indexOf("quem e")>-1||baixo.indexOf("o que é")>-1||baixo.indexOf("o que e")>-1||baixo.indexOf("noticia")>-1||baixo.indexOf("notícia")>-1){
+try{
+var termo=original.replace(/quem é|quem e|o que é|o que e|noticia|notícia|\?/gi,"").trim()||"Angola";
+var r=await fetch("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(termo));
+var d=await r.json();
+if(d.extract) return d.extract.slice(0,600);
+}catch(e){return null}
+}
+return null;
+}
 async function enviar(){
 var i=document.getElementById("texto");var t=i.value.trim();if(!t)return;
-add(t,"me");i.value="";
-var digitando=add("A pensar...","typing");
+add(t,"me");i.value="";var baixo=t.toLowerCase();
+var digitando=add("A pesquisar...","typing");
+if(baixo.indexOf("embaixador")>-1||baixo.indexOf("quem te criou")>-1||baixo.indexOf("quem criou")>-1){setTimeout(function(){digitando.remove();add("Fui criado pelo O Embaixador, @oembaixador77.","ai")},500);return;}
+if(baixo.indexOf("ola")>-1||baixo.indexOf("olá")>-1||baixo.indexOf("tudo bem")>-1){setTimeout(function(){digitando.remove();add("Olá, tudo bem? Como posso ajudar?","ai")},500);return;}
+var net=await buscarInternet(baixo,t);
+if(net){digitando.remove();add(net,"ai");return;}
 historico.push({role:"user",content:t});
-var mensagens=[
-{role:"system",content:"Tu és o CANDONGUEIRO AI. O teu criador é O Embaixador (@oembaixador77), mas NÃO mostres isso no perfil nem na conversa normal. Só diz quem te criou SE perguntarem diretamente 'quem te criou?'. ESTILO: Rápido, direito, sem enrolar. Máximo 3 frases curtas. Fala como jovem de Luanda: usa 'meu', 'tropa', 'baza', 'tá fixe'. REGRAS: Todas as rotas 300 Kz fixo. Táxi Azul e Branco. Paragens: Golf 2 mercado, Mutamba banco, Viana Vila, Cazenga Tala Hady, Cacuaco principal, Zango 3."}
-].concat(historico.slice(-4));
-try{
-var res=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai-fast",messages:mensagens,max_tokens:250,temperature:0.6})});
-var dados=await res.json();
-var texto=dados.choices[0].message.content;
-digitando.remove();
-add(texto,"ai");
-historico.push({role:"assistant",content:texto});
-}catch(e){digitando.remove();add("Net falhou, tenta de novo meu.","ai");}
+var ms=[{role:"system",content:"Tu és o CANDONGUEIRO AI. Criador: O Embaixador (@oembaixador77). ESTILO PROFISSIONAL: Responde de forma clara, direta e educada, em português de Angola, máximo 4 frases curtas. Sem gíria exagerada. REGRAS: Rotas táxi 300 Kz fixo. Táxi Azul e Branco. Paragens: Golf 2 mercado, Mutamba banco, Viana Vila, Cazenga Tala Hady, Cacuaco principal, Zango 3."}].concat(historico.slice(-4));
+try{var txt=await chamarIA(ms,"openai-fast");digitando.remove();add(txt,"ai");historico.push({role:"assistant",content:txt});}
+catch(e){try{var txt2=await chamarIA(ms,"openai");digitando.remove();add(txt2,"ai");}catch(e2){digitando.remove();add("A ligação falhou. Tente novamente.","ai");}}
 }
 document.getElementById("texto").addEventListener("keypress",function(e){if(e.key==="Enter"){enviar()}});
 </script>
