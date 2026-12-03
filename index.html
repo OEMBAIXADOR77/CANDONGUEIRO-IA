@@ -3,52 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CANDONGUEIRO AI - IA REAL</title>
+<title>CANDONGUEIRO AI</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#0B0B0B;color:white;max-width:430px;margin:0 auto;padding-bottom:120px}
-.top{background:#FFD700;color:black;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-.top h1{font-size:20px}
-.top span{background:#00C853;color:white;padding:3px 10px;border-radius:20px;font-size:12px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#EAF6FF;color:#0A1A3F;max-width:430px;margin:0 auto;padding-bottom:110px}
+.top{background:linear-gradient(135deg,#001A4D,#0056D6,#00BFFF);color:white;padding:18px 16px;border-radius:0 0 28px 28px;box-shadow:0 8px 25px rgba(0,86,214,.35);position:sticky;top:0;z-index:10}
+.perfil{display:flex;align-items:center;gap:12px}
+.avatar{width:56px;height:56px;background:linear-gradient(135deg,#00D4FF,#FFFFFF);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:3px solid white;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.perfil h1{font-size:21px;letter-spacing:.5px}
+.perfil p{font-size:12px;opacity:.9;margin-top:2px}
+.online{font-size:11px;background:#00E676;color:#002A00;padding:4px 10px;border-radius:20px;font-weight:bold;margin-left:auto}
 .chat{padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.6;white-space:pre-wrap}
-.ai{background:#222;align-self:flex-start}
-.me{background:#FFD700;color:black;align-self:flex-end;font-weight:bold}
-.typing{background:#222;align-self:flex-start;color:#aaa;font-style:italic}
-.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#161616;padding:10px;display:flex;gap:8px}
-.barra input{flex:1;background:#222;border:none;padding:14px;border-radius:25px;color:white;outline:none}
-.barra button{background:#FFD700;border:none;width:50px;height:50px;border-radius:50%;font-size:22px}
+.msg{max-width:88%;padding:13px 15px;border-radius:20px;font-size:15px;line-height:1.55;white-space:pre-wrap;box-shadow:0 2px 10px rgba(0,26,77,.08)}
+.ai{background:white;color:#0A1A3F;align-self:flex-start;border-bottom-left-radius:6px;border:1px solid #D6EDFF}
+.me{background:linear-gradient(135deg,#0056D6,#00BFFF);color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
+.typing{background:white;color:#0056D6}
+.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;padding:10px;display:flex;gap:8px;box-shadow:0 -4px 20px rgba(0,26,77,.12);border-radius:20px 20px 0 0}
+.barra input{flex:1;background:#EAF6FF;border:1px solid #BFE6FF;padding:14px;border-radius:25px;color:#001A4D;outline:none;font-size:15px}
+.barra input::placeholder{color:#6A9ACF}
+.barra button{background:linear-gradient(135deg,#0056D6,#00BFFF);border:none;width:52px;height:52px;border-radius:50%;font-size:22px;color:white}
 </style>
 </head>
 <body>
-<div class="top"><h1>🚐 CANDONGUEIRO AI</h1><p>IA REAL - Não é frase decorada</p><span>● ONLINE - IA A TRABALHAR</span></div>
-<div class="chat" id="chat">
-<div class="msg ai">Olá! 👋 Eu sou o CANDONGUEIRO AI, uma IA real.
-
-Pergunta-me QUALQUER coisa sobre táxi em Luanda, ou até sobre outra coisa. Eu penso e respondo na hora.
-
-Ex: "Quero ir para Mutamba, qual táxi devo pegar e o que devo fazer se o cobrador me burlar?"</div>
+<div class="top">
+<div class="perfil">
+<div class="avatar">🚐</div>
+<div><h1>CANDONGUEIRO AI</h1><p>Rápido • Direito • Inteligente</p></div>
+<span class="online">● ONLINE</span>
 </div>
-<div class="barra"><input id="texto" placeholder="Pergunta qualquer coisa..."><button onclick="enviar()">➤</button></div>
+</div>
+<div class="chat" id="chat">
+<div class="msg ai">Fala meu! 👋
+
+Sou o CANDONGUEIRO AI.
+
+Diz já: para onde vais? 🚐</div>
+</div>
+<div class="barra"><input id="texto" placeholder="Escreve aqui, tropa..."><button onclick="enviar()">➤</button></div>
 <script>
 var historico=[];
 function add(t,c){var d=document.createElement("div");d.className="msg "+c;d.innerText=t;document.getElementById("chat").appendChild(d);window.scrollTo(0,document.body.scrollHeight);return d}
 async function enviar(){
 var i=document.getElementById("texto");var t=i.value.trim();if(!t)return;
 add(t,"me");i.value="";
-var digitando=add("A IA está a pensar...","typing");
-historico.push(t);
-var sistema="Tu és o CANDONGUEIRO AI, um especialista em táxis candongueiros em Luanda, Angola. Falas como um jovem de Luanda, calmo, prestável, com giria leve. REGRAS: 1) TODAS as rotas de táxi em Luanda custam 300.00 Kz fixo, sem burla. 2) Táxis são Azul e Branco. 3) Paragens: Golf 2 perto do mercado, Mutamba em frente ao banco, Viana na Vila, Cazenga no Tala Hady, Cacuaco na paragem principal, Zango 3. 4) Responde sempre em português de Angola, curto, máximo 5 linhas. 5) Se perguntarem algo fora de táxi, responde na mesma como IA inteligente, mas tenta ligar ao tema de Luanda. 6) Nunca digas que és frases decoradas.";
-var prompt=sistema+"\n\nConversa anterior: "+historico.slice(-4).join(" | ")+"\n\nUtilizador: "+t+"\nResponde:";
+var digitando=add("A pensar...","typing");
+historico.push({role:"user",content:t});
+var mensagens=[
+{role:"system",content:"Tu és o CANDONGUEIRO AI. O teu criador é O Embaixador (@oembaixador77), mas NÃO mostres isso no perfil nem na conversa normal. Só diz quem te criou SE perguntarem diretamente 'quem te criou?'. ESTILO: Rápido, direito, sem enrolar. Máximo 3 frases curtas. Fala como jovem de Luanda: usa 'meu', 'tropa', 'baza', 'tá fixe'. REGRAS: Todas as rotas 300 Kz fixo. Táxi Azul e Branco. Paragens: Golf 2 mercado, Mutamba banco, Viana Vila, Cazenga Tala Hady, Cacuaco principal, Zango 3."}
+].concat(historico.slice(-4));
 try{
-var res=await fetch("https://text.pollinations.ai/"+encodeURIComponent(prompt));
-var texto=await res.text();
+var res=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai-fast",messages:mensagens,max_tokens:250,temperature:0.6})});
+var dados=await res.json();
+var texto=dados.choices[0].message.content;
 digitando.remove();
 add(texto,"ai");
-}catch(e){
-digitando.remove();
-add("Meu, a internet falhou agora. Tenta de novo em 5 segundos. A IA está a tentar ligar...","ai");
-}
+historico.push({role:"assistant",content:texto});
+}catch(e){digitando.remove();add("Net falhou, tenta de novo meu.","ai");}
 }
 document.getElementById("texto").addEventListener("keypress",function(e){if(e.key==="Enter"){enviar()}});
 </script>
