@@ -9,25 +9,23 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial}
 html,body{height:100%}
 body{background:#F2F7FF;max-width:430px;margin:0 auto;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-/* TOPO NORMAL - SEM FIXED, NUNCA SOME */
-.top{background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.perfil{display:flex;align-items:center;gap:12px}
-.avatar{width:48px;height:48px;background:white;color:#003A8C;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
-.perfil h1{font-size:18px}.perfil p{font-size:11px;opacity:.85;margin-top:2px}
-.assinatura{font-family:'Great Vibes',cursive;font-weight:200;font-size:28px;line-height:1;color:#AED6FF;transform:rotate(-3deg);text-align:right;white-space:nowrap;padding-left:8px}
-/* CHAT É QUE FAZ SCROLL, NÃO A PÁGINA */
-.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center}
-.msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.top{background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;overflow:hidden}
+.perfil{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.avatar{width:42px;height:42px;min-width:42px;background:white;color:#003A8C;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}
+.perfil h1{font-size:16px;line-height:1.1;white-space:nowrap}
+.perfil p{font-size:10px;opacity:.85;margin-top:2px;white-space:nowrap}
+.assinatura{font-family:'Great Vibes',cursive;font-weight:200;font-size:20px;line-height:1;color:#AED6FF;transform:rotate(-3deg);text-align:right;white-space:nowrap;flex-shrink:0}
+.chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center}
+.msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .ai{background:white;align-self:flex-start;border:1px solid #D6E8FF;border-bottom-left-radius:6px}
 .me{background:#0047AB;color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
-/* BARRA NORMAL EM BAIXO */
 .barra{background:white;padding:10px;display:flex;gap:8px;flex-shrink:0;border-top:1px solid #E5E5E5}
-.barra input{flex:1;background:#F2F7FF;border:1px solid #D6E8FF;padding:14px;border-radius:25px;outline:none;font-size:15px}
-.barra button{background:#0047AB;border:none;width:52px;height:52px;border-radius:50%;font-size:20px;color:white;flex-shrink:0}
+.barra input{flex:1;min-width:0;background:#F2F7FF;border:1px solid #D6E8FF;padding:13px;border-radius:25px;outline:none;font-size:15px}
+.barra button{background:#0047AB;border:none;width:50px;height:50px;border-radius:50%;font-size:20px;color:white;flex-shrink:0}
 </style>
 </head>
 <body>
-<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente Inteligente — Luanda</p></div></div><div class="assinatura">O Embaixador</div></div>
+<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente — Luanda</p></div></div><div class="assinatura">O Embaixador</div></div>
 <div class="chat" id="chat"></div>
 <div class="barra"><input id="texto" placeholder="Pergunta qualquer coisa..." autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
 <script>
@@ -66,18 +64,34 @@ var input=document.getElementById("texto");
 var t=input.value.trim(); if(!t) return;
 add(t,"me"); input.value="";
 var baixo=normalizar(t);
-var digitando=add("A pensar...","typing");
-function responder(txt){ digitando.remove(); add(txt,"ai"); }
-if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem" || baixo==="ola tudo bem"){
-responder("Olá, tudo bem? Como posso ajudar?"); return;
-}
+// SÓ CUMPRIMENTA SE O USER CUMPRIMENTAR
+if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem" || baixo==="ola tudo bem"){ add("Olá, tudo bem? Como posso ajudar?","ai"); return; }
+// MATEMATICA
 var conta=t.replace(/,/g,".").replace(/x/g,"*").replace(/[^0-9+\-*/(). ]/g,"");
-if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ responder(t+" = "+res); return; } }catch(e){} }
-if(baixo.indexOf("embaixador")>-1 || baixo.indexOf("quem te criou")>-1){ responder("Fui criado pelo O Embaixador, @oembaixador77."); return; }
-if(baixo.indexOf("obrigado")>-1){ responder("De nada! Precisas de mais alguma coisa?"); return; }
-for(var chave in ROTAS){ if(baixo===chave || baixo.indexOf(chave)>-1){ responder(ROTAS[chave]); return; } }
-responder("Entendi. Como posso ajudar-te com isso?");
-fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai-fast",messages:[{role:"system",content:"És o CANDONGUEIRO AI de Luanda, criado pelo O Embaixador. Responde qualquer pergunta, direto, português de Angola. Nunca começes com Olá se o user não cumprimentou."},{role:"user",content:t}],max_tokens:300})}).then(function(r){return r.json()}).then(function(d){ if(d.choices){ var el=document.getElementById("chat").lastChild; if(el) el.innerText=d.choices[0].message.content; } }).catch(function(){});
+if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ add(t+" = "+res,"ai"); return; } }catch(e){} }
+// QUEM ÉS / FINALIDADE / O QUE FAZES - AGORA RESPONDE A SÉRIO
+if(baixo.indexOf("finalidade")>-1 || baixo.indexOf("para que")>-1 && baixo.indexOf("criado")>-1 || baixo.indexOf("para que serves")>-1 || baixo.indexOf("qual e o teu objetivo")>-1){
+add("Fui criado para ajudar-te no dia a dia em Luanda: saber rotas de táxi e preços, tempo, câmbio, responder perguntas e ajudar-te com qualquer dúvida. Sou o teu assistente pessoal.","ai"); return;
+}
+if(baixo.indexOf("quem es")>-1 || baixo.indexOf("quem e voce")>-1 || baixo.indexOf("o que es")>-1){
+add("Sou o Candongueiro AI, assistente inteligente de Luanda, criado pelo O Embaixador. Ajudo-te com rotas de táxi, preços, e qualquer pergunta.","ai"); return;
+}
+if(baixo.indexOf("quem te criou")>-1 || baixo.indexOf("quem criou")>-1 || baixo.indexOf("criado")>-1){
+add("Fui criado pelo O Embaixador, @oembaixador77.","ai"); return;
+}
+if(baixo.indexOf("o que sabes fazer")>-1 || baixo.indexOf("o que fazes")>-1 || baixo.indexOf("o que consegues")>-1){
+add("Sei dizer-te rotas de táxi em Luanda com preço e onde apanhar, resolver contas, dizer as horas, falar do tempo, câmbio e responder perguntas gerais. Pergunta-me qualquer coisa.","ai"); return;
+}
+if(baixo.indexOf("que horas")>-1){ add("Agora são "+new Date().toLocaleTimeString("pt-PT",{hour:'2-digit',minute:'2-digit'})+" em Luanda.","ai"); return; }
+if(baixo.indexOf("obrigado")>-1){ add("De nada! Precisas de mais alguma coisa?","ai"); return; }
+// ROTAS - VAI DIRETO, SEM SAUDAÇÃO
+for(var chave in ROTAS){ if(baixo===chave || baixo.indexOf(chave)>-1){ add(ROTAS[chave],"ai"); return; } }
+// IA - CORRIGIDO: guarda a bolha certa, nunca estraga a tua mensagem
+var bolha=add("A pensar...","ai");
+fetch("https://text.pollinations.ai/"+encodeURIComponent("És o Candongueiro AI de Luanda, criado pelo O Embaixador. Responde direto, português de Angola, máximo 4 frases. Pergunta: "+t))
+.then(function(r){return r.text()})
+.then(function(txt){ if(txt) bolha.innerText=txt; else bolha.innerText="Sou o Candongueiro AI. Ajudo-te com rotas de táxi em Luanda, preços, tempo e qualquer pergunta. O que queres saber?"; })
+.catch(function(){ bolha.innerText="Sou o Candongueiro AI. Ajudo-te com rotas de táxi em Luanda, preços, tempo e qualquer pergunta. O que queres saber?"; });
 }
 document.getElementById("btnEnviar").addEventListener("click", enviar);
 document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
