@@ -9,7 +9,6 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial}
 html,body{height:100%}
 body{background:#F2F7FF;max-width:430px;margin:0 auto;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-/* TOPO NATALÍCIO */
 .top{background:linear-gradient(135deg,#7A0000,#C00000 55%,#0A5C2E);color:white;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;overflow:hidden;position:relative}
 .perfil{display:flex;align-items:center;gap:10px;min-width:0;flex:1;z-index:2}
 .avatar{width:46px;height:46px;min-width:46px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;box-shadow:0 0 0 2px #FFD700}
@@ -18,7 +17,6 @@ body{background:#F2F7FF;max-width:430px;margin:0 auto;display:flex;flex-directio
 .perfil p{font-size:10px;opacity:.95;margin-top:2px;white-space:nowrap}
 .natal{font-size:10px;background:#FFD700;color:#7A0000;font-weight:800;padding:2px 7px;border-radius:20px;margin-top:3px;display:inline-block}
 .assinatura{font-family:'Great Vibes',cursive;font-weight:200;font-size:20px;line-height:1;color:#FFE9A8;transform:rotate(-3deg);text-align:right;white-space:nowrap;flex-shrink:0;z-index:2}
-/* NEVE A CAIR */
 .neve{position:absolute;top:-5px;font-size:12px;animation:cair 4s linear infinite;opacity:.9;z-index:1}
 @keyframes cair{from{transform:translateY(-5px)}to{transform:translateY(65px)}}
 .chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center}
@@ -28,6 +26,7 @@ body{background:#F2F7FF;max-width:430px;margin:0 auto;display:flex;flex-directio
 .barra{background:white;padding:10px;display:flex;gap:8px;flex-shrink:0;border-top:1px solid #E5E5E5}
 .barra input{flex:1;min-width:0;background:#F2F7FF;border:1px solid #D6E8FF;padding:13px;border-radius:25px;outline:none;font-size:15px}
 .barra button{background:#C00000;border:none;width:50px;height:50px;border-radius:50%;font-size:20px;color:white;flex-shrink:0}
+.digitando{color:#888;font-style:italic}
 </style>
 </head>
 <body>
@@ -35,6 +34,9 @@ body{background:#F2F7FF;max-width:430px;margin:0 auto;display:flex;flex-directio
 <div class="chat" id="chat"></div>
 <div class="barra"><input id="texto" placeholder="🎄 Pergunta qualquer coisa..." autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
 <script>
+// 👇 COLA A TUA CHAVE NOVA AQUI 👇
+var GEMINI_KEY = "AQ.Ab8RN6JYot1n-qqDyLvogJGg4y0Yrwq1rvfuCIdWq3PXuvfqNQ";
+var HISTORICO = [];
 function add(t,c){ var d=document.createElement("div"); d.className="msg "+c; d.innerText=t; var chat=document.getElementById("chat"); chat.appendChild(d); chat.scrollTop=chat.scrollHeight; return d; }
 function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
 var ROTAS={
@@ -65,19 +67,17 @@ var ROTAS={
 "patriota":"🎄 Para ires para Patriota:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco",
 "futungo":"🎄 Para ires para Futungo:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco"
 };
-function respostaRapida(t,baixo){
-if(baixo.indexOf("natal")>-1 || baixo.indexOf("feliz natal")>-1) return "🎄 Feliz Natal! Que tenhas um Natal cheio de paz, amor e muita comida boa com a família. O Candongueiro AI está aqui para ajudar-te, mesmo no Natal!";
-if(baixo.indexOf("angola")>-1) return "Angola é um país no sul de África. A capital é Luanda, a língua oficial é o português. É conhecido pelo petróleo, diamantes, kuduro, semba e kizomba.";
-if(baixo.indexOf("luanda")>-1) return "Luanda é a capital de Angola, a maior cidade do país. Fica na costa do Atlântico, conhecida pela Marginal, Ilha de Luanda e o movimento dos candongueiros.";
-if(baixo.indexOf("futebol")>-1) return "Futebol é o desporto mais popular do mundo e de Angola. A seleção de Angola são os Palancas Negras.";
-if(baixo.indexOf("cristiano")>-1 || baixo.indexOf("ronaldo")>-1) return "Cristiano Ronaldo é um futebolista português, um dos melhores de todos os tempos. Jogou no Sporting, Manchester United, Real Madrid, Juventus e Al-Nassr. Tem 5 Bolas de Ouro.";
-if(baixo.indexOf("messi")>-1) return "Lionel Messi é um futebolista argentino, um dos melhores de todos os tempos. Jogou no Barcelona, PSG e Inter Miami. Ganhou o Mundial de 2022.";
-if(baixo.indexOf("tempo")>-1 || baixo.indexOf("clima")>-1) return "Em Luanda faz normalmente calor, entre 24°C e 30°C, com humidade alta. É uma cidade quente quase o ano todo.";
-if(baixo.indexOf("dolar")>-1 || baixo.indexOf("cambio")>-1 || baixo.indexOf("euro")>-1) return "O dólar anda à volta de 900 Kz. O valor muda todos os dias, confirma no banco para o valor exato de hoje.";
-if(baixo.indexOf("taxi")>-1) return "O táxi em Luanda custa 300 Kz. É o preço normal do Azul e Branco. Diz-me para onde queres ir que eu digo-te onde apanhar.";
-if(baixo.indexOf("quem e")>-1 || baixo.indexOf("o que e")>-1) return "Boa pergunta! '"+t+"' é um tema que posso explicar-te. Queres que eu explique de forma simples ou detalhada?";
-if(baixo.indexOf("como")>-1) return "Para '"+t+"', o mais importante é começares pelo básico e ires passo a passo. Queres que eu te explique passo a passo?";
-return "Percebi. Sobre '"+t+"', posso ajudar-te. Se for rota de táxi, escreve só o bairro. Se for outra coisa, diz-me mais um detalhe.";
+async function perguntarIA(pergunta, bolha){
+if(!GEMINI_KEY || GEMINI_KEY==="COLA_A_TUA_CHAVE_AQUI"){ bolha.innerText="Ainda não puseste a chave do Gemini. Cola a chave no código onde diz COLA_A_TUA_CHAVE_AQUI."; return; }
+HISTORICO.push({role:"user",parts:[{text:pergunta}]});
+if(HISTORICO.length>10) HISTORICO=HISTORICO.slice(-10);
+try{
+var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+GEMINI_KEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:"És o CANDONGUEIRO AI, assistente de Luanda, criado pelo O Embaixador @oembaixador77. Falas português de Angola, direto, curto, máximo 4 frases, com humor leve. Táxi em Luanda custa sempre 300 Kz, Azul e Branco. É Natal, podes usar 🎄. Nunca começes com Olá se o user não cumprimentou. Lembra-te da conversa."}]},contents:HISTORICO})});
+var d=await r.json();
+var txt=d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] ? d.candidates[0].content.parts[0].text : "";
+if(txt){ bolha.innerText=txt; HISTORICO.push({role:"model",parts:[{text:txt}]}); }
+else{ bolha.innerText="Não consegui responder agora, tenta de novo."; }
+}catch(e){ bolha.innerText="Estou sem internet agora, tenta de novo."; }
 }
 function enviar(){
 var input=document.getElementById("texto");
@@ -85,21 +85,13 @@ var t=input.value.trim(); if(!t) return;
 add(t,"me"); input.value="";
 var baixo=normalizar(t);
 if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem" || baixo==="ola tudo bem"){ add("Olá, tudo bem? 🎄 Feliz Natal! Como posso ajudar?","ai"); return; }
+if(baixo==="ok" || baixo==="okay" || baixo==="ta bom" || baixo==="esta bem" || baixo==="entendi" || baixo==="sim" || baixo==="nao" || baixo==="ya"){ add("Perfeito! 👍 Precisas de mais alguma coisa?","ai"); return; }
 var conta=t.replace(/,/g,".").replace(/x/g,"*").replace(/[^0-9+\-*/(). ]/g,"");
 if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ add(t+" = "+res,"ai"); return; } }catch(e){} }
-if(baixo.indexOf("finalidade")>-1 || baixo.indexOf("para que serves")>-1 || baixo.indexOf("qual e o teu objetivo")>-1){ add("Fui criado para ajudar-te no dia a dia em Luanda: rotas de táxi a 300 Kz, tempo, câmbio e responder qualquer pergunta. Sou o teu assistente pessoal.","ai"); return; }
-if(baixo.indexOf("quem es")>-1 || baixo.indexOf("o que es")>-1){ add("Sou o Candongueiro AI, assistente de Luanda, criado pelo O Embaixador. Ajudo-te com rotas de táxi a 300 Kz e qualquer pergunta.","ai"); return; }
-if(baixo.indexOf("quem te criou")>-1 || baixo.indexOf("quem criou")>-1 || baixo.indexOf("criado")>-1){ add("Fui criado pelo O Embaixador, @oembaixador77.","ai"); return; }
-if(baixo.indexOf("o que sabes fazer")>-1 || baixo.indexOf("o que fazes")>-1){ add("Sei rotas de táxi em Luanda a 300 Kz, onde apanhar, resolver contas, dizer as horas, tempo, câmbio e responder perguntas. Pergunta-me qualquer coisa.","ai"); return; }
-if(baixo.indexOf("que horas")>-1){ add("Agora são "+new Date().toLocaleTimeString("pt-PT",{hour:'2-digit',minute:'2-digit'})+" em Luanda.","ai"); return; }
+for(var chave in ROTAS){ if(baixo.indexOf(chave)>-1){ add(ROTAS[chave],"ai"); return; } }
 if(baixo.indexOf("obrigado")>-1){ add("De nada! 🎄 Feliz Natal! Precisas de mais alguma coisa?","ai"); return; }
-for(var chave in ROTAS){ if(baixo===chave || baixo.indexOf(chave)>-1){ add(ROTAS[chave],"ai"); return; } }
-var bolha=add(respostaRapida(t,baixo),"ai");
-var ctrl=new AbortController(); setTimeout(function(){ ctrl.abort(); },4000);
-fetch("https://text.pollinations.ai/"+encodeURIComponent("Responde curto, direto, português Angola, max 3 frases. Lembra: táxi em Luanda custa 300 Kz, é Natal. Pergunta: "+t)+"?model=openai-fast",{signal:ctrl.signal})
-.then(function(r){return r.text()})
-.then(function(txt){ if(txt && txt.length>10 && txt.length<800) bolha.innerText=txt; })
-.catch(function(){});
+var bolha=add("A pensar...","ai"); bolha.classList.add("digitando");
+perguntarIA(t, bolha);
 }
 document.getElementById("btnEnviar").addEventListener("click", enviar);
 document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
