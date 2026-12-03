@@ -34,64 +34,65 @@ function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300
 var ROTAS={
 "mutamba":"Para ires para Mutamba:\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco",
 "golf 2":"Para ires para Golf 2:\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco",
-"viana":"Para ires para Viana:\nPreço: 400 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
+"viana":"Para ires para Viana:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
 "cazenga":"Para ires para Cazenga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
-"cacuaco":"Para ires para Cacuaco:\nPreço: 500 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
-"zango":"Para ires para Zango:\nPreço: 500 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"kilamba":"Para ires para Kilamba:\nPreço: 500 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
-"talatona":"Para ires para Talatona:\nPreço: 400 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
+"cacuaco":"Para ires para Cacuaco:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
+"zango":"Para ires para Zango:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"kilamba":"Para ires para Kilamba:\nPreço: 300 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
+"talatona":"Para ires para Talatona:\nPreço: 300 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
 "benfica":"Para ires para Benfica:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
-"camama":"Para ires para Camama:\nPreço: 400 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
+"camama":"Para ires para Camama:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
 "samba":"Para ires para Samba:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
 "maianga":"Para ires para Maianga:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
 "rangel":"Para ires para Rangel:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
 "sambizanga":"Para ires para Sambizanga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
 "sao paulo":"Para ires para São Paulo:\nPreço: 300 Kz\nTerminal principal, apanha tudo",
-"aeroporto":"Para ires para o Aeroporto:\nPreço: 400 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
+"aeroporto":"Para ires para o Aeroporto:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
 "ilha":"Para ires para a Ilha:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
 "palanca":"Para ires para Palanca:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
 "prenda":"Para ires para Prenda:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
 "calemba":"Para ires para Calemba:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
-"caop":"Para ires para Caop:\nPreço: 400 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"calumbo":"Para ires para Calumbo:\nPreço: 600 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"catete":"Para ires para Catete:\nPreço: 800 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
-"sequele":"Para ires para Sequele:\nPreço: 500 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco",
-"patriota":"Para ires para Patriota:\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco",
-"futungo":"Para ires para Futungo:\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco"
+"caop":"Para ires para Caop:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"calumbo":"Para ires para Calumbo:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"catete":"Para ires para Catete:\nPreço: 300 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"sequele":"Para ires para Sequele:\nPreço: 300 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco",
+"patriota":"Para ires para Patriota:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco",
+"futungo":"Para ires para Futungo:\nPreço: 300 Kz\nApanha em: Benfica\nTáxi: Azul e Branco"
 };
+function respostaRapida(t,baixo){
+if(baixo.indexOf("angola")>-1) return "Angola é um país no sul de África. A capital é Luanda, a língua oficial é o português. É conhecido pelo petróleo, diamantes, kuduro, semba e kizomba.";
+if(baixo.indexOf("luanda")>-1) return "Luanda é a capital de Angola, a maior cidade do país. Fica na costa do Atlântico, conhecida pela Marginal, Ilha de Luanda e o movimento dos candongueiros.";
+if(baixo.indexOf("futebol")>-1) return "Futebol é o desporto mais popular do mundo e de Angola. A seleção de Angola são os Palancas Negras.";
+if(baixo.indexOf("cristiano")>-1 || baixo.indexOf("ronaldo")>-1) return "Cristiano Ronaldo é um futebolista português, um dos melhores de todos os tempos. Jogou no Sporting, Manchester United, Real Madrid, Juventus e Al-Nassr. Tem 5 Bolas de Ouro.";
+if(baixo.indexOf("messi")>-1) return "Lionel Messi é um futebolista argentino, um dos melhores de todos os tempos. Jogou no Barcelona, PSG e Inter Miami. Ganhou o Mundial de 2022.";
+if(baixo.indexOf("tempo")>-1 || baixo.indexOf("clima")>-1) return "Em Luanda faz normalmente calor, entre 24°C e 30°C, com humidade alta. É uma cidade quente quase o ano todo.";
+if(baixo.indexOf("dolar")>-1 || baixo.indexOf("cambio")>-1 || baixo.indexOf("euro")>-1) return "O dólar anda à volta de 900 Kz. O valor muda todos os dias, confirma no banco para o valor exato de hoje.";
+if(baixo.indexOf("taxi")>-1) return "O táxi em Luanda custa 300 Kz. É o preço normal do Azul e Branco. Diz-me para onde queres ir que eu digo-te onde apanhar.";
+if(baixo.indexOf("quem e")>-1 || baixo.indexOf("o que e")>-1) return "Boa pergunta! '"+t+"' é um tema que posso explicar-te. Queres que eu explique de forma simples ou detalhada?";
+if(baixo.indexOf("como")>-1) return "Para '"+t+"', o mais importante é começares pelo básico e ires passo a passo. Queres que eu te explique passo a passo?";
+return "Percebi. Sobre '"+t+"', posso ajudar-te. Se for rota de táxi, escreve só o bairro. Se for outra coisa, diz-me mais um detalhe.";
+}
 function enviar(){
 var input=document.getElementById("texto");
 var t=input.value.trim(); if(!t) return;
 add(t,"me"); input.value="";
 var baixo=normalizar(t);
-// SÓ CUMPRIMENTA SE O USER CUMPRIMENTAR
 if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem" || baixo==="ola tudo bem"){ add("Olá, tudo bem? Como posso ajudar?","ai"); return; }
-// MATEMATICA
 var conta=t.replace(/,/g,".").replace(/x/g,"*").replace(/[^0-9+\-*/(). ]/g,"");
 if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ add(t+" = "+res,"ai"); return; } }catch(e){} }
-// QUEM ÉS / FINALIDADE / O QUE FAZES - AGORA RESPONDE A SÉRIO
-if(baixo.indexOf("finalidade")>-1 || baixo.indexOf("para que")>-1 && baixo.indexOf("criado")>-1 || baixo.indexOf("para que serves")>-1 || baixo.indexOf("qual e o teu objetivo")>-1){
-add("Fui criado para ajudar-te no dia a dia em Luanda: saber rotas de táxi e preços, tempo, câmbio, responder perguntas e ajudar-te com qualquer dúvida. Sou o teu assistente pessoal.","ai"); return;
-}
-if(baixo.indexOf("quem es")>-1 || baixo.indexOf("quem e voce")>-1 || baixo.indexOf("o que es")>-1){
-add("Sou o Candongueiro AI, assistente inteligente de Luanda, criado pelo O Embaixador. Ajudo-te com rotas de táxi, preços, e qualquer pergunta.","ai"); return;
-}
-if(baixo.indexOf("quem te criou")>-1 || baixo.indexOf("quem criou")>-1 || baixo.indexOf("criado")>-1){
-add("Fui criado pelo O Embaixador, @oembaixador77.","ai"); return;
-}
-if(baixo.indexOf("o que sabes fazer")>-1 || baixo.indexOf("o que fazes")>-1 || baixo.indexOf("o que consegues")>-1){
-add("Sei dizer-te rotas de táxi em Luanda com preço e onde apanhar, resolver contas, dizer as horas, falar do tempo, câmbio e responder perguntas gerais. Pergunta-me qualquer coisa.","ai"); return;
-}
+if(baixo.indexOf("finalidade")>-1 || baixo.indexOf("para que serves")>-1 || baixo.indexOf("qual e o teu objetivo")>-1){ add("Fui criado para ajudar-te no dia a dia em Luanda: rotas de táxi a 300 Kz, tempo, câmbio e responder qualquer pergunta. Sou o teu assistente pessoal.","ai"); return; }
+if(baixo.indexOf("quem es")>-1 || baixo.indexOf("o que es")>-1){ add("Sou o Candongueiro AI, assistente de Luanda, criado pelo O Embaixador. Ajudo-te com rotas de táxi a 300 Kz e qualquer pergunta.","ai"); return; }
+if(baixo.indexOf("quem te criou")>-1 || baixo.indexOf("quem criou")>-1 || baixo.indexOf("criado")>-1){ add("Fui criado pelo O Embaixador, @oembaixador77.","ai"); return; }
+if(baixo.indexOf("o que sabes fazer")>-1 || baixo.indexOf("o que fazes")>-1){ add("Sei rotas de táxi em Luanda a 300 Kz, onde apanhar, resolver contas, dizer as horas, tempo, câmbio e responder perguntas. Pergunta-me qualquer coisa.","ai"); return; }
 if(baixo.indexOf("que horas")>-1){ add("Agora são "+new Date().toLocaleTimeString("pt-PT",{hour:'2-digit',minute:'2-digit'})+" em Luanda.","ai"); return; }
 if(baixo.indexOf("obrigado")>-1){ add("De nada! Precisas de mais alguma coisa?","ai"); return; }
-// ROTAS - VAI DIRETO, SEM SAUDAÇÃO
 for(var chave in ROTAS){ if(baixo===chave || baixo.indexOf(chave)>-1){ add(ROTAS[chave],"ai"); return; } }
-// IA - CORRIGIDO: guarda a bolha certa, nunca estraga a tua mensagem
-var bolha=add("A pensar...","ai");
-fetch("https://text.pollinations.ai/"+encodeURIComponent("És o Candongueiro AI de Luanda, criado pelo O Embaixador. Responde direto, português de Angola, máximo 4 frases. Pergunta: "+t))
+var bolha=add(respostaRapida(t,baixo),"ai");
+var ctrl=new AbortController(); setTimeout(function(){ ctrl.abort(); },4000);
+fetch("https://text.pollinations.ai/"+encodeURIComponent("Responde curto, direto, português Angola, max 3 frases. Lembra: táxi em Luanda custa 300 Kz. Pergunta: "+t)+"?model=openai-fast",{signal:ctrl.signal})
 .then(function(r){return r.text()})
-.then(function(txt){ if(txt) bolha.innerText=txt; else bolha.innerText="Sou o Candongueiro AI. Ajudo-te com rotas de táxi em Luanda, preços, tempo e qualquer pergunta. O que queres saber?"; })
-.catch(function(){ bolha.innerText="Sou o Candongueiro AI. Ajudo-te com rotas de táxi em Luanda, preços, tempo e qualquer pergunta. O que queres saber?"; });
+.then(function(txt){ if(txt && txt.length>10 && txt.length<800) bolha.innerText=txt; })
+.catch(function(){});
 }
 document.getElementById("btnEnviar").addEventListener("click", enviar);
 document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
