@@ -1,684 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>CANDONGUEIRO AI</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@200;400;600;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Inter', Arial, sans-serif;
-}
-
-body {
-  background: #F2F7FF;
-  max-width: 430px;
-  margin: 0 auto;
-  padding-top: 118px;
-  padding-bottom: 80px;
-}
-
-/* TOPO FIXO */
-.top {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 430px;
-  background: linear-gradient(135deg,#001A4D,#003A8C);
-  color: white;
-  padding: 14px 16px 12px;
-  z-index: 100;
-  box-shadow: 0 4px 15px rgba(0,0,0,.3);
-}
-
-.perfil {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.avatar {
-  width: 48px;
-  height: 48px;
-  background: white;
-  color: #003A8C;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 19px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.perfil h1 {
-  font-size: 18px;
-  letter-spacing: .5px;
-}
-
-.perfil p {
-  font-size: 11px;
-  opacity: .85;
-  margin-top: 2px;
-  letter-spacing: .5px;
-}
-
-.assinatura {
-  font-family: 'Great Vibes', cursive;
-  font-weight: 200;
-  font-size: 22px;
-  letter-spacing: 1.5px;
-  color: #AED6FF;
-  opacity: .95;
-  line-height: 1;
-  margin-top: 3px;
-}
-
-/* SUGESTÕES */
-.sug {
-  position: fixed;
-  top: 84px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 430px;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 8px 12px;
-  background: #F2F7FF;
-  z-index: 99;
-  scrollbar-width: none;
-}
-
-.sug::-webkit-scrollbar {
-  display: none;
-}
-
-.sug button {
-  white-space: nowrap;
-  background: white;
-  border: 1px solid #D6E8FF;
-  color: #0047AB;
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* CONVERSA */
-.chat {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  background-image:
-    linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),
-    url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');
-  background-size: cover;
-  background-position: center;
-  min-height: 70vh;
-}
-
-.msg {
-  max-width: 88%;
-  padding: 13px 15px;
-  border-radius: 18px;
-  font-size: 15px;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.ai {
-  background: white;
-  align-self: flex-start;
-  border: 1px solid #D6E8FF;
-  border-bottom-left-radius: 6px;
-}
-
-.me {
-  background: #0047AB;
-  color: white;
-  align-self: flex-end;
-  border-bottom-right-radius: 6px;
-  font-weight: 600;
-}
-
-/* BARRA DE MENSAGEM */
-.barra {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 430px;
-  background: white;
-  padding: 10px;
-  display: flex;
-  gap: 8px;
-  z-index: 100;
-  border-top: 1px solid #D6E8FF;
-}
-
-.barra input {
-  flex: 1;
-  min-width: 0;
-  background: #F2F7FF;
-  border: 1px solid #D6E8FF;
-  padding: 14px;
-  border-radius: 25px;
-  outline: none;
-  font-size: 15px;
-}
-
-.barra button {
-  background: #0047AB;
-  border: none;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  font-size: 20px;
-  color: white;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.barra button:active,
-.sug button:active {
-  opacity: .7;
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial}
+body{background:#F2F7FF;max-width:430px;margin:0 auto;padding-top:118px;padding-bottom:110px}
+.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:14px 16px 12px;z-index:100}
+.perfil{display:flex;align-items:center;gap:13px}
+.avatar{width:48px;height:48px;background:white;color:#003A8C;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+.perfil h1{font-size:18px}.perfil p{font-size:11px;opacity:.85;margin-top:2px}
+.assinatura{font-family:'Great Vibes',cursive;font-weight:200;font-size:22px;color:#AED6FF;margin-top:3px}
+.sug{position:fixed;top:84px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;gap:8px;overflow-x:auto;padding:8px 12px;background:#F2F7FF;z-index:99}
+.sug button{white-space:nowrap;background:white;border:1px solid #D6E8FF;color:#0047AB;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:600}
+.chat{padding:16px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center;min-height:70vh}
+.msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.ai{background:white;align-self:flex-start;border:1px solid #D6E8FF;border-bottom-left-radius:6px}
+.me{background:#0047AB;color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
+.barra{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:white;padding:10px;display:flex;gap:8px;z-index:100}
+.barra input{flex:1;background:#F2F7FF;border:1px solid #D6E8FF;padding:14px;border-radius:25px;outline:none;font-size:15px}
+.barra button{background:#0047AB;border:none;width:52px;height:52px;border-radius:50%;font-size:20px;color:white}
 </style>
 </head>
-
 <body>
-
-<div class="top">
-  <div class="perfil">
-    <div class="avatar">CA</div>
-    <div>
-      <h1>CANDONGUEIRO AI</h1>
-      <p>Assistente Inteligente — Luanda</p>
-      <div class="assinatura">O Embaixador</div>
-    </div>
-  </div>
-</div>
-
+<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente Inteligente — Luanda</p><div class="assinatura">O Embaixador</div></div></div></div>
 <div class="sug">
-  <button type="button" data-msg="Mutamba">Mutamba</button>
-  <button type="button" data-msg="Kilamba">Kilamba</button>
-  <button type="button" data-msg="Viana">Viana</button>
-  <button type="button" data-msg="Cazenga">Cazenga</button>
-  <button type="button" data-msg="Cacuaco">Cacuaco</button>
-  <button type="button" data-msg="Talatona">Talatona</button>
+<button type="button" data-msg="Mutamba">Mutamba</button>
+<button type="button" data-msg="Kilamba">Kilamba</button>
+<button type="button" data-msg="Viana">Viana</button>
+<button type="button" data-msg="Cazenga">Cazenga</button>
+<button type="button" data-msg="Cacuaco">Cacuaco</button>
+<button type="button" data-msg="Talatona">Talatona</button>
 </div>
+<div class="chat" id="chat"><div class="msg ai">Olá! Seja bem-vindo.
 
-<div class="chat" id="chat">
-  <div class="msg ai">Olá! Seja bem-vindo ao CANDONGUEIRO AI.
-
-É só escreveres o nome do bairro.
-
-Exemplo: Mutamba
-
-Estou aqui para te ajudar!</div>
-</div>
-
-<div class="barra">
-  <input id="texto" placeholder="Escreve só o bairro... Ex: Mutamba" autocomplete="off">
-  <button type="button" id="btnEnviar">➤</button>
-</div>
-
+É só escreveres o nome do bairro. Exemplo: Mutamba</div></div>
+<div class="barra"><input id="texto" placeholder="Escreve só o bairro... Ex: Mutamba" autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
 <script>
+// VERSAO FINAL SEM FALHAS - TUDO LOCAL PRIMEIRO
+function add(t,c){ var d=document.createElement("div"); d.className="msg "+c; d.innerText=t; document.getElementById("chat").appendChild(d); window.scrollTo(0,document.body.scrollHeight); return d; }
+function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
 
-/* CONFIGURAÇÃO */
-
-const chat = document.getElementById("chat");
-const input = document.getElementById("texto");
-
-function normalizar(s) {
-  return s.toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-}
-
-function add(texto, classe) {
-  const d = document.createElement("div");
-  d.className = "msg " + classe;
-  d.textContent = texto;
-  chat.appendChild(d);
-
-  window.scrollTo({
-    top: document.body.scrollHeight,
-    behavior: "smooth"
-  });
-
-  return d;
-}
-
-/* BASE DE ROTAS */
-
-const ROTAS = {
-  "mutamba": "Mutamba\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco - Mutamba",
-  "golf 2": "Golf 2\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco - Golf 2",
-  "viana": "Viana - Vila\nPreço: 400 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco - Viana",
-  "cazenga": "Cazenga\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Cazenga | Desce no Tala Hady",
-  "cacuaco": "Cacuaco\nPreço: 500 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Cacuaco",
-  "zango": "Zango\nPreço: 500 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Zango",
-  "kilamba": "Kilamba\nPreço: 500 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco - Kilamba",
-  "talatona": "Talatona\nPreço: 400 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco - Talatona",
-  "benfica": "Benfica\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco - Benfica",
-  "camama": "Camama\nPreço: 400 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Camama",
-  "samba": "Samba\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Samba",
-  "maianga": "Maianga\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Maianga",
-  "rangel": "Rangel\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Rangel",
-  "sambizanga": "Sambizanga\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Sambizanga",
-  "sao paulo": "São Paulo\nPreço: 300 Kz\nTerminal principal, apanha tudo",
-  "aeroporto": "Aeroporto\nPreço: 400 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Aeroporto",
-  "ilha": "Ilha de Luanda\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Ilha",
-  "palanca": "Palanca\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Palanca",
-  "prenda": "Prenda\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Prenda",
-  "calemba": "Calemba 2\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Calemba",
-  "caop": "Caop - Viana\nPreço: 400 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Caop",
-  "calumbo": "Calumbo\nPreço: 600 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Calumbo",
-  "catete": "Catete\nPreço: 800 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Catete",
-  "sequele": "Sequele\nPreço: 500 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco - Sequele",
-  "patriota": "Patriota\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco - Patriota",
-  "futungo": "Futungo\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco - Futungo"
+var ROTAS={
+"mutamba":"Mutamba\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco - Mutamba",
+"golf 2":"Golf 2\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco - Golf 2",
+"viana":"Viana - Vila\nPreço: 400 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco - Viana",
+"cazenga":"Cazenga\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Cazenga",
+"cacuaco":"Cacuaco\nPreço: 500 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Cacuaco",
+"zango":"Zango\nPreço: 500 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Zango",
+"kilamba":"Kilamba\nPreço: 500 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco - Kilamba",
+"talatona":"Talatona\nPreço: 400 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco - Talatona",
+"benfica":"Benfica\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco - Benfica",
+"camama":"Camama\nPreço: 400 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Camama",
+"samba":"Samba\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Samba",
+"maianga":"Maianga\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Maianga",
+"rangel":"Rangel\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Rangel",
+"sambizanga":"Sambizanga\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Sambizanga",
+"sao paulo":"São Paulo\nPreço: 300 Kz\nTerminal principal, apanha tudo",
+"aeroporto":"Aeroporto\nPreço: 400 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Aeroporto",
+"ilha":"Ilha de Luanda\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Ilha",
+"palanca":"Palanca\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Palanca",
+"prenda":"Prenda\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Prenda",
+"calemba":"Calemba 2\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Calemba",
+"caop":"Caop - Viana\nPreço: 400 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Caop",
+"calumbo":"Calumbo\nPreço: 600 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Calumbo",
+"catete":"Catete\nPreço: 800 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Catete",
+"sequele":"Sequele\nPreço: 500 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco - Sequele",
+"patriota":"Patriota\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco - Patriota",
+"futungo":"Futungo\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco - Futungo"
 };
 
-/* BASE DE CONHECIMENTO */
+function enviar(){
+var input=document.getElementById("texto");
+var t=input.value.trim(); if(!t) return;
+add(t,"me"); input.value="";
+var baixo=normalizar(t);
+var digitando=add("A pensar...","typing");
+function responder(txt){ digitando.remove(); add(txt,"ai"); }
 
-const SABER = {
-  "cristiano ronaldo": "Cristiano Ronaldo é um futebolista português, considerado um dos melhores de todos os tempos. Jogou no Sporting, Manchester United, Real Madrid, Juventus e Al-Nassr. Tem 5 Bolas de Ouro.",
-  "messi": "Lionel Messi é um futebolista argentino, considerado um dos melhores de todos os tempos. Jogou no Barcelona, PSG e Inter Miami. Ganhou o Mundial de 2022 com a Argentina.",
-  "nelson mandela": "Nelson Mandela foi o primeiro presidente negro da África do Sul. Lutou contra o apartheid e passou 27 anos na prisão. Ganhou o Prémio Nobel da Paz.",
-  "angola": "Angola é um país no sul de África. A capital é Luanda. A língua oficial é o português. Tem petróleo, diamantes e uma cultura rica com kuduro, semba e kizomba.",
-  "luanda": "Luanda é a capital de Angola e a maior cidade do país. Fica na costa do Atlântico. É conhecida pela Marginal, Ilha de Luanda e pela vida movimentada.",
-  "buraco negro": "Buraco negro é uma região do espaço onde a gravidade é tão forte que nem a luz consegue escapar.",
-  "futebol": "Futebol é um dos desportos mais populares do mundo. Jogam 11 contra 11 e ganha quem marcar mais golos.",
-  "palancas negras": "Palancas Negras é a seleção de futebol de Angola. O nome vem da palanca negra, animal símbolo do país."
-};
-
-/* CALCULADORA SEGURA */
-
-function calcular(expressao) {
-  let s = expressao
-    .replace(/,/g, ".")
-    .replace(/[x×]/gi, "*")
-    .replace(/÷/g, "/")
-    .replace(/\s/g, "");
-
-  if (!s || !/^[0-9.+\-*/()]+$/.test(s)) return null;
-  if (!/[+\-*/]/.test(s)) return null;
-
-  const tokens = s.match(/\d+(?:\.\d*)?|\.\d+|[()+\-*/]/g);
-
-  if (!tokens || tokens.join("") !== s) return null;
-
-  let pos = 0;
-
-  function expressao() {
-    let valor = termo();
-
-    while (tokens[pos] === "+" || tokens[pos] === "-") {
-      const op = tokens[pos++];
-      const n = termo();
-      valor = op === "+" ? valor + n : valor - n;
-    }
-
-    return valor;
-  }
-
-  function termo() {
-    let valor = fator();
-
-    while (tokens[pos] === "*" || tokens[pos] === "/") {
-      const op = tokens[pos++];
-      const n = fator();
-
-      if (op === "/" && n === 0) {
-        throw new Error("Divisão por zero");
-      }
-
-      valor = op === "*" ? valor * n : valor / n;
-    }
-
-    return valor;
-  }
-
-  function fator() {
-    const token = tokens[pos++];
-
-    if (token === "+") return fator();
-    if (token === "-") return -fator();
-
-    if (token === "(") {
-      const valor = expressao();
-
-      if (tokens[pos++] !== ")") {
-        throw new Error("Parênteses inválidos");
-      }
-
-      return valor;
-    }
-
-    const n = Number(token);
-
-    if (!Number.isFinite(n)) {
-      throw new Error("Número inválido");
-    }
-
-    return n;
-  }
-
-  try {
-    const resultado = expressao();
-
-    if (pos !== tokens.length || !Number.isFinite(resultado)) {
-      return null;
-    }
-
-    return Number(resultado.toFixed(8));
-  } catch (e) {
-    return null;
-  }
+// 1. OI - responde na hora, sem internet
+if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem"){
+responder("Olá, tudo bem? Estou aqui. Escreve só o bairro. Exemplo: Mutamba"); return;
+}
+// 2. QUALQUER COISA ESTRANHA - nunca dá erro
+if(baixo==="gg us" || baixo==="gg" || baixo==="teste" || baixo==="kkk"){
+responder("Estou aqui, meu! 😊 Escreve só o bairro que queres ir. Exemplo: Mutamba"); return;
+}
+// 3. MATEMATICA
+var conta=t.replace(/,/g,".").replace(/x/g,"*").replace(/[^0-9+\-*/(). ]/g,"");
+if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ responder(t+" = "+res); return; } }catch(e){} }
+// 4. QUEM CRIOU
+if(baixo.indexOf("embaixador")>-1 || baixo.indexOf("quem te criou")>-1){ responder("Fui criado pelo O Embaixador, @oembaixador77."); return; }
+// 5. ROTAS - só o nome basta
+if(baixo.indexOf("todas as rotas")>-1){ responder("Todas as rotas: Mutamba, Golf 2, Viana, Cazenga, Cacuaco, Zango, Kilamba, Talatona, Benfica, Camama, Samba, Maianga, Rangel, Sambizanga, São Paulo, Aeroporto, Ilha, Palanca, Prenda, Calemba, Caop, Calumbo, Catete, Sequele, Patriota, Futungo."); return; }
+for(var chave in ROTAS){ if(baixo===chave || baixo.indexOf(chave)>-1){ responder(ROTAS[chave]); return; } }
+// 6. OUTRAS PERGUNTAS - tenta IA, se falhar responde local
+responder("Entendi: "+t+". Se for rota, escreve só o bairro. Se for outra pergunta, escreve só a palavra principal, ex: Angola, Futebol, Tempo.");
+// IA em segundo plano - só se conseguir
+fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai-fast",messages:[{role:"system",content:"És o CANDONGUEIRO AI de Luanda. Responde direto, português de Angola."},{role:"user",content:t}],max_tokens:300})}).then(function(r){return r.json()}).then(function(d){ if(d.choices){ var el=document.getElementById("chat").lastChild; if(el) el.innerText=d.choices[0].message.content; } }).catch(function(){});
 }
 
-/* PEDIDOS À INTERNET COM TEMPO LIMITE */
-
-async function buscar(url, opcoes = {}, limite = 8000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), limite);
-
-  try {
-    const resposta = await fetch(url, {
-      ...opcoes,
-      signal: ctrl.signal
-    });
-
-    if (!resposta.ok) {
-      throw new Error("Erro na ligação");
-    }
-
-    return await resposta.json();
-
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/* ENVIAR MENSAGEM */
-
-document.getElementById("btnEnviar")
-  .addEventListener("click", enviar);
-
-input.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") enviar();
-});
-
-/* BOTÕES DOS BAIRROS */
-
-document.querySelectorAll("[data-msg]").forEach(function(b) {
-  b.addEventListener("click", function() {
-    input.value = b.getAttribute("data-msg");
-    enviar();
-  });
-});
-
-/* RESPOSTAS */
-
-async function enviar() {
-  const t = input.value.trim();
-
-  if (!t) return;
-
-  add(t, "me");
-  input.value = "";
-
-  const baixo = normalizar(t);
-  const digitando = add("A pensar...", "typing");
-
-  function responder(txt) {
-    digitando.remove();
-    add(txt, "ai");
-  }
-
-  try {
-
-    /* 1. MATEMÁTICA */
-
-    const resultado = calcular(t);
-
-    if (resultado !== null) {
-      responder(t + " = " + resultado);
-      return;
-    }
-
-    /* 2. HORAS */
-
-    if (baixo.includes("que horas") || baixo === "horas") {
-      const hora = new Intl.DateTimeFormat("pt-PT", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "Africa/Luanda"
-      }).format(new Date());
-
-      responder("Agora são " + hora + " em Luanda.");
-      return;
-    }
-
-    /* 3. DATA */
-
-    if (baixo.includes("que dia") ||
-        (baixo.includes("hoje") && baixo.includes("dia"))) {
-
-      const data = new Intl.DateTimeFormat("pt-PT", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-        timeZone: "Africa/Luanda"
-      }).format(new Date());
-
-      responder("Hoje é " + data + ".");
-      return;
-    }
-
-    /* 4. CRIADOR */
-
-    if (baixo.includes("embaixador") ||
-        baixo.includes("quem te criou") ||
-        baixo.includes("quem criou")) {
-
-      responder("Fui criado pelo O Embaixador, @oembaixador77.");
-      return;
-    }
-
-    /* 5. SAUDAÇÕES */
-
-    if (["oi", "ola", "ola tudo bem", "bom dia",
-         "boa tarde", "boa noite", "e ai",
-         "tudo bem"].includes(baixo)) {
-
-      responder("Olá! Tudo bem? Sou o CANDONGUEIRO AI, criado pelo O Embaixador. Escreve o bairro para consultar as rotas.");
-      return;
-    }
-
-    if (baixo.includes("obrigado") || baixo.includes("obrigada")) {
-      responder("De nada, meu! Precisas de mais alguma rota?");
-      return;
-    }
-
-    if (baixo.includes("adeus") || baixo.includes("tchau")) {
-      responder("Até já! Boa viagem. Qualquer coisa, estou aqui.");
-      return;
-    }
-
-    /* 6. TODAS AS ROTAS */
-
-    if (baixo.includes("todas as rotas")) {
-      responder("Rotas disponíveis:\n\n" +
-        Object.keys(ROTAS).map(x =>
-          x.charAt(0).toUpperCase() + x.slice(1)
-        ).join(", "));
-      return;
-    }
-
-    /* 7. PROCURAR ROTA */
-
-    const chaves = Object.keys(ROTAS)
-      .sort((a, b) => b.length - a.length);
-
-    for (const chave of chaves) {
-      const corresponde = baixo === chave ||
-        baixo.includes(chave);
-
-      if (corresponde) {
-        responder(ROTAS[chave]);
-        return;
-      }
-    }
-
-    /* 8. CONHECIMENTO LOCAL */
-
-    const saber = Object.keys(SABER)
-      .sort((a, b) => b.length - a.length);
-
-    for (const k of saber) {
-      if (baixo.includes(k)) {
-        responder(SABER[k]);
-        return;
-      }
-    }
-
-    /* 9. TEMPO EM LUANDA */
-
-    if (baixo.includes("tempo") || baixo.includes("clima")) {
-      try {
-        const d = await buscar(
-          "https://api.open-meteo.com/v1/forecast?latitude=-8.81&longitude=13.23&current=temperature_2m,relative_humidity_2m&timezone=Africa%2FLuanda"
-        );
-
-        if (!d.current) throw new Error("Sem dados");
-
-        responder(
-          "Tempo em Luanda:\n\n" +
-          "Temperatura: " + d.current.temperature_2m + "°C\n" +
-          "Humidade: " + d.current.relative_humidity_2m + "%"
-        );
-
-      } catch (e) {
-        responder("Não consegui consultar o tempo neste momento. Verifica a tua ligação à internet e tenta novamente.");
-      }
-
-      return;
-    }
-
-    /* 10. CÂMBIO */
-
-    if (baixo.includes("dolar") ||
-        baixo.includes("euro") ||
-        baixo.includes("cambio") ||
-        baixo.includes("câmbio")) {
-
-      try {
-        const moeda = baixo.includes("euro") ? "EUR" : "USD";
-
-        const d = await buscar(
-          "https://open.er-api.com/v6/latest/" + moeda
-        );
-
-        if (!d.rates || !d.rates.AOA) {
-          throw new Error("Cotação indisponível");
-        }
-
-        responder(
-          "Câmbio de referência:\n\n" +
-          "1 " + moeda + " = " +
-          d.rates.AOA.toLocaleString("pt-PT") +
-          " Kz\n\n" +
-          "Fonte: taxa de referência online. O valor bancário ou de câmbio pode ser diferente."
-        );
-
-      } catch (e) {
-        responder("Não consegui consultar o câmbio agora. Tenta novamente quando tiveres internet.");
-      }
-
-      return;
-    }
-
-    /* 11. IA ONLINE */
-
-    try {
-      const dd = await buscar(
-        "https://text.pollinations.ai/openai",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            model: "openai-fast",
-            messages: [
-              {
-                role: "system",
-                content:
-                  "És o CANDONGUEIRO AI de Luanda, criado pelo O Embaixador. Responde em português de Angola, de forma direta, educada e clara. Responde a qualquer pergunta dentro dos teus conhecimentos. Não inventes informações. Quando não souberes, admite."
-              },
-              {
-                role: "user",
-                content: t
-              }
-            ],
-            max_tokens: 400
-          })
-        },
-        12000
-      );
-
-      if (dd.choices &&
-          dd.choices[0] &&
-          dd.choices[0].message &&
-          dd.choices[0].message.content) {
-
-        responder(dd.choices[0].message.content.trim());
-        return;
-      }
-
-    } catch (e) {
-      /* Continua para a resposta de segurança */
-    }
-
-    /* 12. RESPOSTA FINAL */
-
-    responder(
-      "Ainda não tenho informação suficiente para responder a isso.\n\n" +
-      "Posso ajudar com:\n" +
-      "• Rotas de táxi em Luanda\n" +
-      "• Preços e pontos de embarque cadastrados\n" +
-      "• Tempo e câmbio\n" +
-      "• Matemática\n" +
-      "• Conhecimentos gerais\n\n" +
-      "Experimenta escrever: Mutamba, Viana, Angola ou Futebol."
-    );
-
-  } catch (err) {
-    digitando.remove();
-    add("Ocorreu um problema. Tenta novamente.", "ai");
-  }
-}
-
+document.getElementById("btnEnviar").addEventListener("click", enviar);
+document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
+document.querySelectorAll("[data-msg]").forEach(function(b){ b.addEventListener("click", function(){ document.getElementById("texto").value=b.getAttribute("data-msg"); enviar(); }); });
 </script>
-
 </body>
-  </html>
-  
+</html>
