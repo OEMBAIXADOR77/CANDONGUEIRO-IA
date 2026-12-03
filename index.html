@@ -7,15 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',Arial}
-body{background:#F2F7FF;max-width:430px;margin:0 auto;padding-top:118px;padding-bottom:110px}
-.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:14px 16px 12px;z-index:100}
-.perfil{display:flex;align-items:center;gap:13px}
+body{background:#F2F7FF;max-width:430px;margin:0 auto;padding-top:82px;padding-bottom:90px}
+.top{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:linear-gradient(135deg,#001A4D,#003A8C);color:white;padding:14px 16px 12px;z-index:100;display:flex;align-items:center;justify-content:space-between}
+.perfil{display:flex;align-items:center;gap:12px}
 .avatar{width:48px;height:48px;background:white;color:#003A8C;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
 .perfil h1{font-size:18px}.perfil p{font-size:11px;opacity:.85;margin-top:2px}
-.assinatura{font-family:'Great Vibes',cursive;font-weight:200;font-size:22px;color:#AED6FF;margin-top:3px}
-.sug{position:fixed;top:84px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;gap:8px;overflow-x:auto;padding:8px 12px;background:#F2F7FF;z-index:99}
-.sug button{white-space:nowrap;background:white;border:1px solid #D6E8FF;color:#0047AB;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:600}
-.chat{padding:16px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center;min-height:70vh}
+/* ASSINATURA NA LATERAL - TAMANHO MÉDIO */
+.assinatura{font-family:'Great Vibes',cursive;font-weight:200;font-size:28px;line-height:1;color:#AED6FF;transform:rotate(-3deg);text-align:right;white-space:nowrap;padding-left:8px}
+.chat{padding:16px;display:flex;flex-direction:column;gap:12px;background-image:linear-gradient(rgba(242,247,255,.93),rgba(242,247,255,.93)),url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80');background-size:cover;background-position:center;min-height:80vh}
 .msg{max-width:88%;padding:13px 15px;border-radius:18px;font-size:15px;line-height:1.55;white-space:pre-wrap}
 .ai{background:white;align-self:flex-start;border:1px solid #D6E8FF;border-bottom-left-radius:6px}
 .me{background:#0047AB;color:white;align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}
@@ -25,53 +24,40 @@ body{background:#F2F7FF;max-width:430px;margin:0 auto;padding-top:118px;padding-
 </style>
 </head>
 <body>
-<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente Inteligente — Luanda</p><div class="assinatura">O Embaixador</div></div></div></div>
-<div class="sug">
-<button type="button" data-msg="Mutamba">Mutamba</button>
-<button type="button" data-msg="Kilamba">Kilamba</button>
-<button type="button" data-msg="Viana">Viana</button>
-<button type="button" data-msg="Cazenga">Cazenga</button>
-<button type="button" data-msg="Cacuaco">Cacuaco</button>
-<button type="button" data-msg="Talatona">Talatona</button>
-</div>
-<div class="chat" id="chat"><div class="msg ai">Olá! Seja bem-vindo.
-
-É só escreveres o nome do bairro. Exemplo: Mutamba</div></div>
-<div class="barra"><input id="texto" placeholder="Escreve só o bairro... Ex: Mutamba" autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
+<div class="top"><div class="perfil"><div class="avatar">CA</div><div><h1>CANDONGUEIRO AI</h1><p>Assistente Inteligente — Luanda</p></div></div><div class="assinatura">O Embaixador</div></div>
+<div class="chat" id="chat"></div>
+<div class="barra"><input id="texto" placeholder="Pergunta qualquer coisa..." autocomplete="off"><button type="button" id="btnEnviar">➤</button></div>
 <script>
-// VERSAO FINAL SEM FALHAS - TUDO LOCAL PRIMEIRO
 function add(t,c){ var d=document.createElement("div"); d.className="msg "+c; d.innerText=t; document.getElementById("chat").appendChild(d); window.scrollTo(0,document.body.scrollHeight); return d; }
 function normalizar(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
-
 var ROTAS={
-"mutamba":"Mutamba\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco - Mutamba",
-"golf 2":"Golf 2\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco - Golf 2",
-"viana":"Viana - Vila\nPreço: 400 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco - Viana",
-"cazenga":"Cazenga\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Cazenga",
-"cacuaco":"Cacuaco\nPreço: 500 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Cacuaco",
-"zango":"Zango\nPreço: 500 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Zango",
-"kilamba":"Kilamba\nPreço: 500 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco - Kilamba",
-"talatona":"Talatona\nPreço: 400 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco - Talatona",
-"benfica":"Benfica\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco - Benfica",
-"camama":"Camama\nPreço: 400 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Camama",
-"samba":"Samba\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Samba",
-"maianga":"Maianga\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Maianga",
-"rangel":"Rangel\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Rangel",
-"sambizanga":"Sambizanga\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco - Sambizanga",
-"sao paulo":"São Paulo\nPreço: 300 Kz\nTerminal principal, apanha tudo",
-"aeroporto":"Aeroporto\nPreço: 400 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Aeroporto",
-"ilha":"Ilha de Luanda\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Ilha",
-"palanca":"Palanca\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Palanca",
-"prenda":"Prenda\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco - Prenda",
-"calemba":"Calemba 2\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco - Calemba",
-"caop":"Caop - Viana\nPreço: 400 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Caop",
-"calumbo":"Calumbo\nPreço: 600 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Calumbo",
-"catete":"Catete\nPreço: 800 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco - Catete",
-"sequele":"Sequele\nPreço: 500 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco - Sequele",
-"patriota":"Patriota\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco - Patriota",
-"futungo":"Futungo\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco - Futungo"
+"mutamba":"Para ires para Mutamba:\nPreço: 300 Kz\nApanha em: Golf 2 Mercado / São Paulo\nTáxi: Azul e Branco",
+"golf 2":"Para ires para Golf 2:\nPreço: 300 Kz\nApanha em: Mutamba / São Paulo\nTáxi: Azul e Branco",
+"viana":"Para ires para Viana:\nPreço: 400 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
+"cazenga":"Para ires para Cazenga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
+"cacuaco":"Para ires para Cacuaco:\nPreço: 500 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
+"zango":"Para ires para Zango:\nPreço: 500 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"kilamba":"Para ires para Kilamba:\nPreço: 500 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
+"talatona":"Para ires para Talatona:\nPreço: 400 Kz\nApanha em: Mutamba / Benfica\nTáxi: Azul e Branco",
+"benfica":"Para ires para Benfica:\nPreço: 300 Kz\nApanha em: Mutamba / Golf 2\nTáxi: Azul e Branco",
+"camama":"Para ires para Camama:\nPreço: 400 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
+"samba":"Para ires para Samba:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
+"maianga":"Para ires para Maianga:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
+"rangel":"Para ires para Rangel:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
+"sambizanga":"Para ires para Sambizanga:\nPreço: 300 Kz\nApanha em: São Paulo\nTáxi: Azul e Branco",
+"sao paulo":"Para ires para São Paulo:\nPreço: 300 Kz\nTerminal principal, apanha tudo",
+"aeroporto":"Para ires para o Aeroporto:\nPreço: 400 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
+"ilha":"Para ires para a Ilha:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
+"palanca":"Para ires para Palanca:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
+"prenda":"Para ires para Prenda:\nPreço: 300 Kz\nApanha em: Mutamba\nTáxi: Azul e Branco",
+"calemba":"Para ires para Calemba:\nPreço: 300 Kz\nApanha em: Golf 2\nTáxi: Azul e Branco",
+"caop":"Para ires para Caop:\nPreço: 400 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"calumbo":"Para ires para Calumbo:\nPreço: 600 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"catete":"Para ires para Catete:\nPreço: 800 Kz\nApanha em: Viana - Vila\nTáxi: Azul e Branco",
+"sequele":"Para ires para Sequele:\nPreço: 500 Kz\nApanha em: Cacuaco\nTáxi: Azul e Branco",
+"patriota":"Para ires para Patriota:\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco",
+"futungo":"Para ires para Futungo:\nPreço: 400 Kz\nApanha em: Benfica\nTáxi: Azul e Branco"
 };
-
 function enviar(){
 var input=document.getElementById("texto");
 var t=input.value.trim(); if(!t) return;
@@ -79,32 +65,19 @@ add(t,"me"); input.value="";
 var baixo=normalizar(t);
 var digitando=add("A pensar...","typing");
 function responder(txt){ digitando.remove(); add(txt,"ai"); }
-
-// 1. OI - responde na hora, sem internet
-if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem"){
-responder("Olá, tudo bem? Estou aqui. Escreve só o bairro. Exemplo: Mutamba"); return;
+if(baixo==="oi" || baixo==="ola" || baixo==="bom dia" || baixo==="boa tarde" || baixo==="boa noite" || baixo==="e ai" || baixo==="tudo bem" || baixo==="ola tudo bem"){
+responder("Olá, tudo bem? Como posso ajudar?"); return;
 }
-// 2. QUALQUER COISA ESTRANHA - nunca dá erro
-if(baixo==="gg us" || baixo==="gg" || baixo==="teste" || baixo==="kkk"){
-responder("Estou aqui, meu! 😊 Escreve só o bairro que queres ir. Exemplo: Mutamba"); return;
-}
-// 3. MATEMATICA
 var conta=t.replace(/,/g,".").replace(/x/g,"*").replace(/[^0-9+\-*/(). ]/g,"");
 if(conta.length>=3 && /[+\-*/]/.test(conta)){ try{ var res=eval(conta); if(isFinite(res)){ responder(t+" = "+res); return; } }catch(e){} }
-// 4. QUEM CRIOU
 if(baixo.indexOf("embaixador")>-1 || baixo.indexOf("quem te criou")>-1){ responder("Fui criado pelo O Embaixador, @oembaixador77."); return; }
-// 5. ROTAS - só o nome basta
-if(baixo.indexOf("todas as rotas")>-1){ responder("Todas as rotas: Mutamba, Golf 2, Viana, Cazenga, Cacuaco, Zango, Kilamba, Talatona, Benfica, Camama, Samba, Maianga, Rangel, Sambizanga, São Paulo, Aeroporto, Ilha, Palanca, Prenda, Calemba, Caop, Calumbo, Catete, Sequele, Patriota, Futungo."); return; }
+if(baixo.indexOf("obrigado")>-1){ responder("De nada! Precisas de mais alguma coisa?"); return; }
 for(var chave in ROTAS){ if(baixo===chave || baixo.indexOf(chave)>-1){ responder(ROTAS[chave]); return; } }
-// 6. OUTRAS PERGUNTAS - tenta IA, se falhar responde local
-responder("Entendi: "+t+". Se for rota, escreve só o bairro. Se for outra pergunta, escreve só a palavra principal, ex: Angola, Futebol, Tempo.");
-// IA em segundo plano - só se conseguir
-fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai-fast",messages:[{role:"system",content:"És o CANDONGUEIRO AI de Luanda. Responde direto, português de Angola."},{role:"user",content:t}],max_tokens:300})}).then(function(r){return r.json()}).then(function(d){ if(d.choices){ var el=document.getElementById("chat").lastChild; if(el) el.innerText=d.choices[0].message.content; } }).catch(function(){});
+responder("Entendi. Como posso ajudar-te com isso?");
+fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai-fast",messages:[{role:"system",content:"És o CANDONGUEIRO AI de Luanda, criado pelo O Embaixador. Responde qualquer pergunta, direto, português de Angola. Nunca começes com Olá se o user não cumprimentou."},{role:"user",content:t}],max_tokens:300})}).then(function(r){return r.json()}).then(function(d){ if(d.choices){ var el=document.getElementById("chat").lastChild; if(el) el.innerText=d.choices[0].message.content; } }).catch(function(){});
 }
-
 document.getElementById("btnEnviar").addEventListener("click", enviar);
 document.getElementById("texto").addEventListener("keydown", function(e){ if(e.key==="Enter"){ enviar(); } });
-document.querySelectorAll("[data-msg]").forEach(function(b){ b.addEventListener("click", function(){ document.getElementById("texto").value=b.getAttribute("data-msg"); enviar(); }); });
 </script>
 </body>
 </html>
